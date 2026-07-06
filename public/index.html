@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>தமிழக வெற்றிக் கழகம்
+        - இராஜேந்திரம் ஊராட்சி | TVK Rajendram</title>
+    <meta name="description"
+        content="தமிழக வெற்றிக் கழகம் - இராஜேந்திரம் ஊராட்சி அதிகாரப்பூர்வ இணையதளம். மக்கள் குறைகள் தீர்வு மற்றும் வளர்ச்சி திட்டங்கள் தளம்.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@300;400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <!-- Swiper CSS (Slider) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Custom Style Sheets -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/modern-theme.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <link rel="stylesheet" href="css/grievance.css">
+    <link rel="stylesheet" href="css/status.css">
+    <link rel="stylesheet" href="css/news.css">
+    <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="css/team.css">
+    <link rel="stylesheet" href="css/testimonials.css">
+    <link rel="stylesheet" href="css/faq.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="100">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="spinner-border text-danger" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Announcement Marquee -->
+    <div class="announcement-marquee text-dark bg-light d-flex align-items-center">
+        <span class="badge bg-danger ms-3" data-i18n="announcement.badge">அறிவிப்பு</span>
+        <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+            <span data-i18n="announcement.text">ஊராட்சிக்குட்பட்ட பகுதிகளில் புதிய குடிநீர் குழாய்கள் அமைக்கும் பணிகள் மற்றும் தெருவிளக்கு பராமரிப்பு பணிகள் தீவிரமாக நடைபெற்று வருகின்றன. பொதுமக்கள் தங்கள் குறைகளை குறை பதிவு படிவத்தில் சமர்ப்பிக்கலாம்.</span>
+        </marquee>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top navbar-light bg-light shadow-sm transition-all">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <div class="brand-logo me-2">
+                    <img src="images/logo.png" alt="தமிழக வெற்றிக் கழகம் லோகோ">
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title fw-bold text-uppercase tvk-text-gradient">தமிழக வெற்றிக் கழகம்</span>
+                    <small class="brand-subtitle">இராஜேந்திரம் ஊராட்சி</small>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars-staggered text-dark fs-4"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-semibold">
+                    <li class="nav-item"><a class="nav-link active" href="#hero" data-i18n="nav.home">முகப்பு</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about" data-i18n="nav.about">எங்களை பற்றி</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects" data-i18n="nav.projects">திட்டங்கள்</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#grievance" data-i18n="nav.grievance">மக்கள் குறைகள்</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#status" data-i18n="nav.status">குறைகள் நிலை</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news" data-i18n="nav.news">செய்திகள்</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery" data-i18n="nav.gallery">புகைப்படங்கள்</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#team" data-i18n="nav.team">குழு</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="nav.contact">தொடர்புக்கு</a></li>
+                </ul>
+                <div class="d-flex align-items-center ms-lg-3 gap-2">
+                    <!-- <div class="btn-group btn-group-sm" role="group" aria-label="Language switcher">
+                        <button class="btn btn-danger" type="button" data-lang-toggle="ta">தமிழ்</button>
+                        <button class="btn btn-outline-dark" type="button" data-lang-toggle="en">EN</button>
+                    </div> -->
+                    <button class="btn btn-sm btn-outline-dark" id="themeToggle" data-i18n-title="nav.themeTitle" title="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <a href="#grievance" class="btn btn-danger btn-sm ripple-effect text-white"><i
+                            class="fa-solid fa-pen-to-square me-1"></i><span data-i18n="nav.complaint">குறை பதிவு</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =========================================
+    HERO SECTION (Updated Layout: Vertical Cascading Corner Matrix - One Below Another)
+    ========================================= -->
+
+    <section id="hero" class="hero-section text-white position-relative overflow-hidden flex-column d-flex justify-content-center align-items-center">
+
+
+        <div class="top-leaders">
+            <img src="images/velu.png" alt="">
+            <img src="images/kamaraj.png" alt="">
+            <img src="images/periyar.png" alt="">
+            <img src="images/ambethkar.png" alt="">
+            <img src="images/aj.png" alt="">
+        </div>
+
+
+
+        <!-- Main Content -->
+        <div class="container hero-content position-relative z-2">
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+
+                    <h2 class="display-4 fw-bold mb-3 tamil-font tvk-flag-text-shadow" data-aos="fade-up"
+                        data-aos-delay="100">
+                        <span class="tvk-flag-red-gradient" data-i18n="hero.titleMain">தமிழக வெற்றிக் கழகம்</span><br>
+                        <span class="tvk-flag-yellow-gradient" data-i18n="hero.titleSub">இராஜேந்திரம் ஊராட்சி</span>
+                    </h2>
+
+                    <h3 class="fs-4 fw-normal mb-4 italic-subtitle text-light-50" data-aos="fade-up"
+                        data-aos-delay="200">
+                        "<span id="typing-text"></span>"
+                    </h3>
+
+                    <div class="d-flex justify-content-center flex-wrap gap-3 mb-5" data-aos="fade-up"
+                        data-aos-delay="300">
+
+                        <a href="#grievance" class="btn btn-danger btn-lg px-4 py-3 shadow-lg">
+                            <i class="fa-solid fa-file-invoice me-2"></i>
+                            <span data-i18n="hero.ctaComplaint">குறையை பதிவு செய்ய</span>
+                        </a>
+
+                        <a href="#projects" class="btn btn-warning btn-lg px-4 py-3 shadow-lg text-dark">
+                            <i class="fa-solid fa-diagram-project me-2"></i>
+                            <span data-i18n="hero.ctaProjects">வளர்ச்சி திட்டங்கள்</span>
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="row justify-content-center g-3 stats-grid text-center flex-column flex-md-row">
+
+                <div class="col-12 col-md-3">
+                    <div class="glass-card p-3 rounded-3">
+                        <h4 class="counter text-warning fw-bold mb-0 fs-2" data-target="100">0</h4>
+                        <p class="mb-0 text-white-50 small" data-i18n="hero.stats.resolve">குறைகள் தீர்வு</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <div class="glass-card p-3 rounded-3">
+                        <h4 class="counter text-danger fw-bold mb-0 fs-2" data-target="25">0</h4>
+                        <p class="mb-0 text-white-50 small" data-i18n="hero.stats.projects">வளர்ச்சி திட்டங்கள்</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <div class="glass-card p-3 rounded-3">
+                        <h4 class="counter text-warning fw-bold mb-0 fs-2" data-target="5000">0</h4>
+                        <p class="mb-0 text-white-50 small" data-i18n="hero.stats.population">மக்கள் தொகை</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <div class="glass-card p-3 rounded-3">
+                        <h4 class="counter text-danger fw-bold mb-0 fs-2" data-target="15">0</h4>
+                        <p class="mb-0 text-white-50 small" data-i18n="hero.stats.villages">கிராமங்கள்</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="right-leaders d-block  d-lg-flex">
+
+            <div class="leader leader1">
+                <div class="matrix-box">
+                    <img src="images/bu.jpg" alt="">
+                </div>
+                <div class="leader-info">
+                    தவெக பொதுச்செயலாளர்<br>
+                    <span>திரு. புஸ்சி என். ஆனந்த்</span><br>
+                    ஊரக வளர்ச்சி &amp; நீர்வளத்துறை அமைச்சர்
+                </div>
+            </div>
+
+            <div class="leader leader2">
+                <div class="matrix-box">
+                    <img src="images/MAVATTAM.PNG" alt="">
+                </div>
+                <div class="leader-info">
+                    கரூர் கிழக்கு மாவட்ட செயலாளர்<br>
+                    <span>திரு. G. பாலசுப்ரமணி</span>
+                </div>
+            </div>
+
+            <div class="leader leader3">
+                <div class="matrix-box">
+                    <img src="images/tamil.jpeg" alt="">
+                </div>
+                <div class="leader-info">
+                    குளித்தலை மேற்கு ஒன்றிய செயலாளர்<br>
+                    <span>திரு. M. தமிழழகன் BE.,</span>
+                </div>
+            </div>
+
+            <div class="leader leader4">
+                <div class="matrix-box">
+                    <img src="images/br.jpeg" alt="">
+                </div>
+                <div class="leader-info">
+                    இராஜேந்திரம் ஊராட்சி ஒன்றிய செயலாளர்<br>
+                    <span>திரு. B. விஜயபாரத் BE.,</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title text-dark position-relative d-inline-block pb-3" data-i18n="about.title">எங்களை பற்றி</h2>
+                <p class="text-muted" data-i18n="about.description">இராஜேந்திரம் ஊராட்சியின் நிலையான மற்றும் வெளிப்படையான மாற்று கட்டமைப்பு</p>
+            </div>
+
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="about-img-box position-relative ps-4 pb-4">
+                        <img src="https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=800&q=80"
+                            alt="Village Governance" class="img-fluid rounded-4 shadow-md w-100 object-fit-cover"
+                            style="height: 400px;">
+                        <div
+                            class="about-floating-card glass-card p-3 rounded shadow position-absolute bottom-0 start-0 m-3 text-center border-start border-danger border-5">
+                            <span class="fs-4 fw-bold text-danger">100%</span>
+                            <p class="mb-0 text-muted small font-semibold">நம்பகத்தன்மை</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h3 class="fw-bold mb-3 text-danger">தமிழக வெற்றிக் கழகம் - இராஜேந்திரம் ஊராட்சி</h3>
+                    <p class="text-secondary tracking-wide mb-4">எமது ஊராட்சிக்குட்பட்ட அனைத்து கிராமப்புற மக்களுக்கும்
+                        அடிப்படை உள்கட்டமைப்பு வசதிகள் தங்குதடையின்றி கிடைக்கவும், நிர்வாக செயல்பாடுகள் முற்றிலும்
+                        வெளிப்படைத்தன்மையுடன் அமையவும் தமிழக வெற்றி கழகத்தின் வழிகாட்டுதலில் செயலாற்றி வருகிறோம்.</p>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded border-light bg-light h-100">
+                                <h5 class="fw-bold text-warning mb-2"><i class="fa-solid fa-eye me-2"></i>எமது நோக்கம்
+                                    (Vision)</h5>
+                                <p class="text-muted small mb-0">டிஜிட்டல் மயமாக்கப்பட்ட உள்கட்டமைப்பு மற்றும் தன்னிறைவு
+                                    பெற்ற பசுமை கிராமங்களை உருவாக்குதல்.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded border-light bg-light h-100">
+                                <h5 class="fw-bold text-danger mb-2"><i class="fa-solid fa-bullseye me-2"></i>எமது
+                                    இலக்கு (Mission)</h5>
+                                <p class="text-muted small mb-0">பொதுமக்கள் குறைகளை உடனுக்குடன் நிவர்த்தி செய்து, தரமான
+                                    கல்வி, சுகாதாரம் மற்றும் குடிநீர் வழங்குதல்.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 target-features">
+                        <div class="col-6">
+                            <div class="p-2 border rounded shadow-sm text-dark bg-white fs-7 fw-semibold"><i
+                                    class="fa-solid fa-circle-check text-success me-2"></i>மக்கள் சேவை</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-2 border rounded shadow-sm text-dark bg-white fs-7 fw-semibold"><i
+                                    class="fa-solid fa-circle-check text-success me-2"></i>நல்லாட்சி</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-2 border rounded shadow-sm text-dark bg-white fs-7 fw-semibold"><i
+                                    class="fa-solid fa-circle-check text-success me-2"></i>ஊரக வளர்ச்சி</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-2 border rounded shadow-sm text-dark bg-white fs-7 fw-semibold"><i
+                                    class="fa-solid fa-circle-check text-success me-2"></i>வெளிப்படையான நிர்வாகம்</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Development Projects Section -->
+    <section id="projects" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title text-dark position-relative d-inline-block pb-3" data-i18n="projects.title">வளர்ச்சி திட்டங்கள்</h2>
+                <p class="text-muted" data-i18n="projects.description">நமது ஊராட்சியில் மேற்கொள்ளப்பட்டு வரும் உள்கட்டமைப்பு மற்றும் மேம்பாட்டு பணிகள்
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Project Card 1: Roads -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="50">
+                    <div class="card project-card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative overflow-hidden h-200px">
+                            <img src="https://images.unsplash.com/photo-1544984243-ec57ea16fe25?auto=format&fit=crop&w=600&q=80"
+                                class="card-img-top object-fit-cover h-100 w-100 transition-all"
+                                alt="Road Infrastructure">
+                            <span class="badge bg-success position-absolute top-0 end-0 m-3 shadow">Completed</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-dark mb-2">சாலை மேம்பாடு (Roads)</h5>
+                            <p class="card-text text-muted fs-7 mb-4">முக்கிய இணைப்பு சாலைகளை தார் மற்றும் சிமெண்ட்
+                                சாலைகளாக தரம் உயர்த்துதல்.</p>
+                            <div
+                                class="d-flex align-items-center justify-content-between mb-1 text-muted fs-8 fw-semibold">
+                                <span>முன்நேற்றம்</span>
+                                <span>100%</span>
+                            </div>
+                            <div class="progress rounded-pill progress-sm">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 100%;"
+                                    aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 2: Drinking Water -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card project-card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative overflow-hidden h-200px">
+                            <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=600&q=80"
+                                class="card-img-top object-fit-cover h-100 w-100 transition-all" alt="Drinking Water">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 shadow">Running</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-dark mb-2">குடிநீர் திட்டங்கள் (Water)</h5>
+                            <p class="card-text text-muted fs-7 mb-4">அனைத்து வீடுகளுக்கும் சுத்திகரிக்கப்பட்ட குடிநீர்
+                                குழாய் இணைப்பு வழங்குதல்.</p>
+                            <div
+                                class="d-flex align-items-center justify-content-between mb-1 text-muted fs-8 fw-semibold">
+                                <span>முன்னேற்றம்</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="progress rounded-pill progress-sm">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: 75%;"
+                                    aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 3: Street Lights -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="card project-card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative overflow-hidden h-200px">
+                            <img src="https://images.unsplash.com/photo-1509395062183-67c5ad6faff9?auto=format&fit=crop&w=600&q=80"
+                                class="card-img-top object-fit-cover h-100 w-100 transition-all" alt="Street Lights">
+                            <span class="badge bg-success position-absolute top-0 end-0 m-3 shadow">Completed</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-dark mb-2">சூரியசக்தி தெருவிளக்குகள்</h5>
+                            <p class="card-text text-muted fs-7 mb-4">கிராமங்களின் முக்கிய சந்திப்புகளில் உயர்கோபுர
+                                எல்.இ.டி மின்விளக்குகள் பொருத்துதல்.</p>
+                            <div
+                                class="d-flex align-items-center justify-content-between mb-1 text-muted fs-8 fw-semibold">
+                                <span>முன்னேற்றம்</span>
+                                <span>100%</span>
+                            </div>
+                            <div class="progress rounded-pill progress-sm">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 100%;"
+                                    aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 4: Drainage -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card project-card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative overflow-hidden h-200px">
+                            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80"
+                                class="card-img-top object-fit-cover h-100 w-100 transition-all" alt="Drainage">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 shadow">Running</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-dark mb-2">சாக்கடை கால்வாய் திட்டம்</h5>
+                            <p class="card-text text-muted fs-7 mb-4">கழிவுநீர் தேங்குவதைத் தடுக்க முறையான மூடிய வடிகால்
+                                அமைப்புகள் உருவாக்குதல்.</p>
+                            <div
+                                class="d-flex align-items-center justify-content-between mb-1 text-muted fs-8 fw-semibold">
+                                <span>முன்னேற்றம்</span>
+                                <span>45%</span>
+                            </div>
+                            <div class="progress rounded-pill progress-sm">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: 45%;"
+                                    aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 5: Schools -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="card project-card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative overflow-hidden h-200px">
+                            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=80"
+                                class="card-img-top object-fit-cover h-100 w-100 transition-all" alt="Schools">
+                            <span class="badge bg-secondary position-absolute top-0 end-0 m-3 shadow">Upcoming</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-dark mb-2">பள்ளி உள்கட்டமைப்பு</h5>
+                            <p class="card-text text-muted fs-7 mb-4">ஊராட்சி ஒன்றிய தொடக்கப்பள்ளிகளுக்கு நவீன ஸ்மார்ட்
+                                வகுப்பறைகள் அமைத்தல்.</p>
+                            <div
+                                class="d-flex align-items-center justify-content-between mb-1 text-muted fs-8 fw-semibold">
+                                <span>முன்னேற்றம்</span>
+                                <span>15%</span>
+                            </div>
+                            <div class="progress rounded-pill progress-sm">
+                                <div class="progress-bar bg-secondary" role="progressbar" style="width: 15%;"
+                                    aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 6: Hospital -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card project-card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative overflow-hidden h-200px">
+                            <img src="images/hospital.png"
+                                class="card-img-top object-fit-cover h-100 w-100 transition-all" alt="Hospital">
+                            <span class="badge bg-success position-absolute top-0 end-0 m-3 shadow">Completed</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-dark mb-2">ஆரம்ப சுகாதார நிலையம்</h5>
+                            <p class="card-text text-muted fs-7 mb-4">24 மணி நேரமும் அவசர சிகிச்சை மற்றும் மருந்து
+                                வசதிகள் கிடைக்கச் செய்தல்.</p>
+                            <div
+                                class="d-flex align-items-center justify-content-between mb-1 text-muted fs-8 fw-semibold">
+                                <span>முன்னேற்றம்</span>
+                                <span>100%</span>
+                            </div>
+                            <div class="progress rounded-pill progress-sm">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 100%;"
+                                    aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 7: Agriculture -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="350">
+                    <div class="card project-card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative overflow-hidden h-200px">
+                            <img src="images/frm.png"
+                                class="card-img-top object-fit-cover h-100 w-100 transition-all" alt="Agriculture">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 shadow">Running</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-dark mb-2">விவசாய மேம்பாடு</h5>
+                            <p class="card-text text-muted fs-7 mb-4">விவசாயிகளுக்கு நவீன பாசன தொழில்நுட்பங்கள் மற்றும்
+                                கூட்டுறவு உதவிகள்.</p>
+                            <div
+                                class="d-flex align-items-center justify-content-between mb-1 text-muted fs-8 fw-semibold">
+                                <span>முன்னேற்றம்</span>
+                                <span>60%</span>
+                            </div>
+                            <div class="progress rounded-pill progress-sm">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: 60%;"
+                                    aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 8: Women Welfare -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="card project-card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative overflow-hidden h-200px">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+                                class="card-img-top object-fit-cover h-100 w-100 transition-all" alt="Women Welfare">
+                            <span class="badge bg-success position-absolute top-0 end-0 m-3 shadow">Completed</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-dark mb-2">மகளிர் சுயஉதவிக் குழுக்கள்</h5>
+                            <p class="card-text text-muted fs-7 mb-4">பெண்களுக்கான சிறுதொழில் பயிற்சிகள் மற்றும் சுயமாக
+                                வருமானம் ஈட்டும் வாய்ப்புகள்.</p>
+                            <div
+                                class="d-flex align-items-center justify-content-between mb-1 text-muted fs-8 fw-semibold">
+                                <span>முன்னேற்றம்</span>
+                                <span>100%</span>
+                            </div>
+                            <div class="progress rounded-pill progress-sm">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 100%;"
+                                    aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 9: Youth Development -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="450">
+                    <div class="card project-card border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+                        <div class="position-relative overflow-hidden h-200px">
+                            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=600&q=80"
+                                class="card-img-top object-fit-cover h-100 w-100 transition-all"
+                                alt="Youth Development">
+                            <span class="badge bg-secondary position-absolute top-0 end-0 m-3 shadow">Upcoming</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-dark mb-2">இளைஞர் நலம் மற்றும் விளையாட்டு</h5>
+                            <p class="card-text text-muted fs-7 mb-4">ஊராட்சி விளையாட்டு மைதானங்கள் அமைத்தல் மற்றும்
+                                உடற்பயிற்சிக் கூடங்கள் நிறுவுதல்.</p>
+                            <div
+                                class="d-flex align-items-center justify-content-between mb-1 text-muted fs-8 fw-semibold">
+                                <span>முன்னேற்றம்</span>
+                                <span>5%</span>
+                            </div>
+                            <div class="progress rounded-pill progress-sm">
+                                <div class="progress-bar bg-secondary" role="progressbar" style="width: 5%;"
+                                    aria-valuenow="5" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- People Grievance Section -->
+    <section id="grievance" class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title text-dark position-relative d-inline-block pb-3" data-i18n="grievance.title">மக்கள் குறைகள் தீர்ப்பு படிவம்
+                </h2>
+                <p class="text-muted" data-i18n="grievance.description">தங்களின் குறைகளை இங்கு சமர்ப்பிக்கவும். 48 மணி நேரத்திற்குள் உரிய நடவடிக்கை
+                    எடுக்கப்படும்.</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card border-0 shadow rounded-4 p-4 p-sm-5 validation-form-card">
+                        <form id="grievanceForm" class="row g-3" novalidate>
+                            <div class="col-md-6">
+                                <label for="gName" class="form-label text-dark small font-semibold">முழு பெயர் (Name)
+                                    *</label>
+                                <input type="text" class="form-control" id="gName" required placeholder="உங்கள் பெயர்">
+                                <div class="invalid-feedback fs-8">தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gMobile" class="form-label text-dark small font-semibold">அலைபேசி எண்
+                                    (Mobile) *</label>
+                                <input type="tel" class="form-control" id="gMobile" pattern="[6-9][0-9]{9}" required
+                                    placeholder="9876543210">
+                                <div class="invalid-feedback fs-8">சரியான 10 இலக்க அலைபேசி எண்ணை உள்ளிடவும்.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gVillage" class="form-label text-dark small font-semibold">கிராமம் (Village)
+                                    *</label>
+                                <select class="form-select" id="gVillage" required>
+                                    <option value="" selected disabled>தேர்வு செய்யவும்</option>
+                                    <option value="tpl">தண்ணீர்ப்பள்ளி</option>
+                                    <option value="rjm">இராஜேந்திரம்</option>
+                                    <option value="parli">பரளி</option>
+                                    <option value="kpalli">கருங்கலாபள்ளி</option>
+                                    <option value="kallupatti">கல்லுப்பட்டி </option>
+                                    <option value="valanthur">வாலாந்தூர்</option>
+                                </select>
+                                <div class="invalid-feedback fs-8">கிராமத்தை தேர்வு செய்யவும்.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gWard" class="form-label text-dark small font-semibold">வார்டு எண் (Ward
+                                    Number) *</label>
+                                <input type="number" class="form-control" id="gWard" min="1" max="15" required
+                                    placeholder="எடுத்துக்காட்டு: 5">
+                                <div class="invalid-feedback fs-8">சரியான வார்டு எண்ணை (1-15) உள்ளிடவும்.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gCategory" class="form-label text-dark small font-semibold">குறை பிரிவு
+                                    (Category) *</label>
+                                <select class="form-select" id="gCategory" required>
+                                    <option value="" selected disabled>பிரிவை தேர்வு செய்யவும்</option>
+                                    <option value="water">குடிநீர் பிரச்சனை</option>
+                                    <option value="light">தெருவிளக்கு பழுது</option>
+                                    <option value="road">சாலை சீரமைப்பு</option>
+                                    <option value="drainage">சாக்கடை அடைப்பு</option>
+                                    <option value="others">இதர குறைகள்</option>
+                                </select>
+                                <div class="invalid-feedback fs-8">பிரிவை தேர்வு செய்யவும்.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gPriority" class="form-label text-dark small font-semibold">முன்னுரிமை
+                                    (Priority) *</label>
+                                <div class="d-flex gap-3 pt-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="priority" id="pHigh"
+                                            value="High" checked>
+                                        <label class="form-check-label text-dark small" for="pHigh">அவசரம்</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="priority" id="pMedium"
+                                            value="Medium">
+                                        <label class="form-check-label text-dark small" for="pMedium">சாதாரண</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="gDesc" class="form-label text-dark small font-semibold">குறையின் விவரம்
+                                    (Description) *</label>
+                                <textarea class="form-control" id="gDesc" rows="4" required
+                                    placeholder="தங்கள் குறைகளை தெளிவாக இங்கு விவரிக்கவும்..."></textarea>
+                                <div class="invalid-feedback fs-8">குறையின் விவரங்களை பதிவிடவும்.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gPhoto" class="form-label text-dark small font-semibold">புகைப்படம்
+                                    பதிவேற்றம் (Photo Upload)</label>
+                                <input type="file" class="form-control" id="gPhoto" accept="image/*">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gLocation" class="form-label text-dark small font-semibold">இடம்/முகவரி
+                                    (Location/Landmark) *</label>
+                                <input type="text" class="form-control" id="gLocation" required
+                                    placeholder="தெரு பெயர் அல்லது அடையாளம்">
+                                <div class="invalid-feedback fs-8">இருப்பிடத்தை உள்ளிடவும்.</div>
+                            </div>
+                            <div class="col-12 text-center mt-4">
+                                <button type="submit"
+                                    class="btn btn-danger btn-lg px-5 ripple-effect border-0 text-white shadow"><i
+                                        class="fa-solid fa-paper-plane me-2"></i><span data-i18n="grievance.submit">மனு சமர்ப்பி</span></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complaint Status Tracking -->
+    <section id="status" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title text-dark position-relative d-inline-block pb-3" data-i18n="status.title">மனு நிலை அறிதல்</h2>
+                <p class="text-muted" data-i18n="status.description">தங்களின் மனு எண்ணை கொண்டு தற்போதைய நிலையை நிகழ்நேரத்தில் கண்காணிக்கலாம்</p>
+            </div>
+
+            <div class="row justify-content-center mb-5">
+                <div class="col-md-6" data-aos="fade-up">
+                    <div class="input-group shadow-sm rounded-pill overflow-hidden bg-white p-1 border">
+                        <input type="text" id="complaintIdInput"
+                            class="form-control border-0 px-4 rounded-pill bg-white text-dark"
+                            data-i18n-placeholder="status.placeholder" placeholder="மனு எண் (எ.கா: TVK-84920)">
+                        <button class="btn btn-danger rounded-pill px-4 text-white border-0 ripple-effect m-1"
+                            type="button" id="trackBtn"><i class="fa-solid fa-magnifying-glass me-1"></i><span data-i18n="status.button">தேடு</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Tracking Timeline Structure -->
+            <div class="row justify-content-center d-none" id="trackingResultBox">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow rounded-4 p-4 bg-white">
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                            <div>
+                                <h6 class="mb-0 text-dark fw-bold">மனு எண்: <span id="resID" class="text-danger"></span>
+                                </h6>
+                                <small class="text-muted">மனுதாரர்: <span id="resName"></span></small>
+                            </div>
+                            <span class="badge bg-warning text-dark px-3 py-2 rounded-pill shadow-sm fs-8 fw-bold"
+                                id="resStatusBadge">In Progress</span>
+                        </div>
+
+                        <!-- Timeline Graphic Display -->
+                        <div class="timeline-wrapper position-relative">
+                            <div class="timeline-line"></div>
+                            <div class="timeline-step finished d-flex align-items-start mb-4 position-relative">
+                                <div
+                                    class="step-icon shadow-sm rounded-circle d-flex align-items-center justify-content-center text-white bg-success">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <h6 class="fw-bold mb-0 text-dark">மனு பெறப்பட்டது (Submitted)</h6>
+                                    <small class="text-muted d-block fs-8 mb-1">தேதி: 02 ஜூலை 2026, 10:15 AM</small>
+                                    <p class="fs-7 text-secondary mb-0">மனு வெற்றிகரமாக கணினியில் பதிவு செய்யப்பட்டு
+                                        சரிபார்ப்புக்கு அனுப்பப்பட்டது.</p>
+                                    <hr class="my-2 border-light">
+                                </div>
+                            </div>
+                            <div class="timeline-step finished d-flex align-items-start mb-4 position-relative"
+                                id="step2">
+                                <div class="step-icon shadow-sm rounded-circle d-flex align-items-center justify-content-center text-white bg-warning"
+                                    id="step2Icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
+                                <div class="ms-3">
+                                    <h6 class="fw-bold mb-0 text-dark">பரிசீலனையில் உள்ளது (In Progress)</h6>
+                                    <small class="text-muted d-block fs-8 mb-1">தேதி: 03 ஜூலை 2026, 02:30 PM</small>
+                                    <p class="fs-7 text-secondary mb-0">வட்டார பொறுப்பாளர் தங்களின் இருப்பிடத்திற்கு
+                                        வந்து பழுதுகளை ஆய்வு செய்து வருகிறார்.</p>
+                                    <hr class="my-2 border-light">
+                                </div>
+                            </div>
+                            <div class="timeline-step pending d-flex align-items-start position-relative" id="step3">
+                                <div class="step-icon shadow-sm rounded-circle d-flex align-items-center justify-content-center text-secondary bg-light"
+                                    id="step3Icon"><i class="fa-solid fa-circle"></i></div>
+                                <div class="ms-3">
+                                    <h6 class="fw-bold mb-0 text-muted" id="step3Title">நிறைவு பெற்றது (Completed)</h6>
+                                    <p class="fs-7 text-muted mb-0" id="step3Desc">பணிகள் முழுமையாக முடிக்கப்பட்டு குறை
+                                        தீர்க்கப்படும்.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News Section -->
+    <section id="news" class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title text-dark position-relative d-inline-block pb-3" data-i18n="news.title">சமீபத்திய செய்திகள்</h2>
+                <p class="text-muted" data-i18n="news.description">ஊராட்சி சார்ந்த முக்கிய அறிவிப்புகள் மற்றும் நிகழ்வுகளின் செய்தித் தொகுப்புகள்</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+                    <div class="card news-card border-0 shadow-sm rounded-4 overflow-hidden bg-light h-100">
+                        <div class="overflow-hidden h-200px position-relative">
+                            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80"
+                                class="w-100 h-100 object-fit-cover transition-all" alt="News Image">
+                            <span class="badge bg-danger position-absolute bottom-0 start-0 m-3 shadow">05 ஜூலை
+                                2026</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold text-dark fs-6 mb-2 lh-base">இராஜேந்திரம் ஊராட்சியில் இலவச மருத்துவ
+                                முகாம்</h5>
+                            <p class="text-muted fs-7 mb-3">தமிழக வெற்றி கழகத்தின் சார்பில் ஏழை எளிய மக்களுக்கான சிறப்பு
+                                பொது மருத்துவ முகாம் சனிக்கிழமை நடைபெற்றது.</p>
+                            <a href="#" class="text-danger fw-bold fs-7 text-decoration-none read-more-link">மேலும்
+                                படிக்க <i class="fa-solid fa-arrow-right-long ms-1 align-middle"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card news-card border-0 shadow-sm rounded-4 overflow-hidden bg-light h-100">
+                        <div class="overflow-hidden h-200px position-relative">
+                            <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=80"
+                                class="w-100 h-100 object-fit-cover transition-all" alt="News Image">
+                            <span class="badge bg-danger position-absolute bottom-0 start-0 m-3 shadow">30 ஜூன்
+                                2026</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold text-dark fs-6 mb-2 lh-base">மாணவர்களுக்கான கல்வி உதவித்தொகை வழங்கீடு
+                            </h5>
+                            <p class="text-muted fs-7 mb-3">பத்தாம் மற்றும் பன்னிரண்டாம் வகுப்பில் அதிக மதிப்பெண்கள்
+                                பெற்ற அரசு பள்ளி மாணவர்களுக்கு கல்வி ஊக்கத்தொகை வழங்கப்பட்டது.</p>
+                            <a href="#" class="text-danger fw-bold fs-7 text-decoration-none read-more-link">மேலும்
+                                படிக்க <i class="fa-solid fa-arrow-right-long ms-1 align-middle"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+                    <div class="card news-card border-0 shadow-sm rounded-4 overflow-hidden bg-light h-100">
+                        <div class="overflow-hidden h-200px position-relative">
+                            <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140e2b8?auto=format&fit=crop&w=600&q=80"
+                                class="w-100 h-100 object-fit-cover transition-all" alt="News Image">
+                            <span class="badge bg-danger position-absolute bottom-0 start-0 m-3 shadow">24 ஜூன்
+                                2026</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold text-dark fs-6 mb-2 lh-base">மரக்கன்றுகள் நடும் தீவிர சுற்றுச்சூழல்
+                                இயக்கம்</h5>
+                            <p class="text-muted fs-7 mb-3">பசுமை கிராமங்களை உருவாக்கும் தொலைநோக்கு திட்டத்தின்
+                                அடிப்படையில் 500 மரக்கன்றுகள் நடும் விழா துவங்கப்பட்டது.</p>
+                            <a href="#" class="text-danger fw-bold fs-7 text-decoration-none read-more-link">மேலும்
+                                படிக்க <i class="fa-solid fa-arrow-right-long ms-1 align-middle"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (With Filtering & Custom Lightbox) -->
+    <section id="gallery" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title text-dark position-relative d-inline-block pb-3">புகைப்பட தொகுப்பு</h2>
+                <p class="text-muted">ஊராட்சியில் நடைபெற்ற களப்பணிகள் மற்றும் மக்கள் கூட்டங்களின் தொகுப்புகள்</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" data-aos="fade-up">
+                <button class="btn btn-sm btn-outline-danger filter-btn active" data-filter="all">அனைத்தும்</button>
+                <button class="btn btn-sm btn-outline-danger filter-btn" data-filter="road">சாலைகள்</button>
+                <button class="btn btn-sm btn-outline-danger filter-btn" data-filter="water">குடிநீர்</button>
+                <button class="btn btn-sm btn-outline-danger filter-btn" data-filter="events">நிகழ்வுகள்</button>
+                <button class="btn btn-sm btn-outline-danger filter-btn" data-filter="meetings">கூட்டங்கள்</button>
+            </div>
+
+            <!-- Grid Items -->
+            <div class="row g-3 gallery-container" data-aos="fade-up" data-aos-delay="100">
+                <div class="col-6 col-md-4 gallery-item" data-category="road">
+                    <div class="gallery-card overflow-hidden rounded-3 position-relative cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1544984243-ec57ea16fe25?auto=format&fit=crop&w=600&q=80"
+                            class="w-100 h-200px object-fit-cover transition-all" alt="Road Image">
+                        <div
+                            class="gallery-hover-overlay position-absolute inset-0 d-flex align-items-center justify-content-center bg-dark bg-opacity-70 opacity-0 transition-all text-white">
+                            <i class="fa-solid fa-magnifying-glass-plus fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 gallery-item" data-category="water">
+                    <div class="gallery-card overflow-hidden rounded-3 position-relative cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=600&q=80"
+                            class="w-100 h-200px object-fit-cover transition-all" alt="Water Image">
+                        <div
+                            class="gallery-hover-overlay position-absolute inset-0 d-flex align-items-center justify-content-center bg-dark bg-opacity-70 opacity-0 transition-all text-white">
+                            <i class="fa-solid fa-magnifying-glass-plus fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 gallery-item" data-category="events">
+                    <div class="gallery-card overflow-hidden rounded-3 position-relative cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80"
+                            class="w-100 h-200px object-fit-cover transition-all" alt="Event Image">
+                        <div
+                            class="gallery-hover-overlay position-absolute inset-0 d-flex align-items-center justify-content-center bg-dark bg-opacity-70 opacity-0 transition-all text-white">
+                            <i class="fa-solid fa-magnifying-glass-plus fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 gallery-item" data-category="meetings">
+                    <div class="gallery-card overflow-hidden rounded-3 position-relative cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80"
+                            class="w-100 h-200px object-fit-cover transition-all" alt="Meeting Image">
+                        <div
+                            class="gallery-hover-overlay position-absolute inset-0 d-flex align-items-center justify-content-center bg-dark bg-opacity-70 opacity-0 transition-all text-white">
+                            <i class="fa-solid fa-magnifying-glass-plus fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 gallery-item" data-category="road">
+                    <div class="gallery-card overflow-hidden rounded-3 position-relative cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&w=600&q=80"
+                            class="w-100 h-200px object-fit-cover transition-all" alt="Development Image">
+                        <div
+                            class="gallery-hover-overlay position-absolute inset-0 d-flex align-items-center justify-content-center bg-dark bg-opacity-70 opacity-0 transition-all text-white">
+                            <i class="fa-solid fa-magnifying-glass-plus fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 gallery-item" data-category="events">
+                    <div class="gallery-card overflow-hidden rounded-3 position-relative cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140e2b8?auto=format&fit=crop&w=600&q=80"
+                            class="w-100 h-200px object-fit-cover transition-all" alt="Event Image 2">
+                        <div
+                            class="gallery-hover-overlay position-absolute inset-0 d-flex align-items-center justify-content-center bg-dark bg-opacity-70 opacity-0 transition-all text-white">
+                            <i class="fa-solid fa-magnifying-glass-plus fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Lightbox Modal -->
+    <div id="customLightbox"
+        class="lightbox-modal d-none position-fixed inset-0 z-index-top bg-dark bg-opacity-95 d-flex align-items-center justify-content-center transition-all p-3">
+        <button id="closeLightbox" class="position-absolute top-0 end-0 m-4 btn text-white fs-2 border-0"><i
+                class="fa-solid fa-xmark"></i></button>
+        <img id="lightboxImg" src="" class="img-fluid rounded shadow-lg max-h-85vh" alt="Enlarged View">
+    </div>
+
+    <!-- Our Team Section -->
+
+
+
+    <section class="section-padding bg-light">
+
+        <div class="container-fluid">
+
+            <div class="text-center mb-5">
+                <h2 class="section-title">எங்கள் குழுவினர்</h2>
+                <p class="text-muted">
+                    இராஜேந்திரம் ஊராட்சி வளர்ச்சிக்கு அர்ப்பணிப்புடன் செயலாற்றும் பொறுப்பாளர்கள்
+                </p>
+            </div>
+
+            <div class="swiper teamSwiper">
+
+                <div class="swiper-wrapper" id="teamWrapper">
+                    <!-- JS adds slides here -->
+                </div>
+
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-pagination"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Testimonials Section -->
+    <section class="section-padding bg-light overflow-hidden">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title text-dark position-relative d-inline-block pb-3">பொதுமக்கள் கருத்துக்கள்</h2>
+                <p class="text-muted">எங்கள் நிர்வாகம் மற்றும் குறைகள் நிவர்த்தி செயல்பாடுகள் குறித்து மக்கள் பகிர்பவை
+                </p>
+            </div>
+
+            <!-- Swiper Slider Implementation -->
+            <div class="swiper testimonialSwiper p-2" data-aos="fade-up" data-aos-delay="100">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 text-center bg-white h-100 mx-2">
+                            <i class="fa-solid fa-quote-left fs-3 text-warning mb-3"></i>
+                            <p class="text-secondary small mb-3">"தெருவிளக்கு பழுது குறித்த புகாரை இணையதளத்தில் பதிவு
+                                செய்த 24 மணி நேரத்திற்குள் புதிய எல்.இ.டி விளக்கு பொருத்தி தந்துள்ளனர். மிக்க நன்றி!"
+                            </p>
+                            <h6 class="fw-bold text-dark mb-0">ம. சுந்தரம்</h6>
+                            <small class="text-muted">இராஜேந்திரம் வடக்கு</small>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 text-center bg-white h-100 mx-2">
+                            <i class="fa-solid fa-quote-left fs-3 text-warning mb-3"></i>
+                            <p class="text-secondary small mb-3">"குடிநீர் விநியோகம் சீராக இல்லாமல் இருந்தது. தற்பொழுது
+                                புதிய உள்கட்டமைப்பு பணிகளின் மூலம் தினமும் சுத்தமான குடிநீர் தங்குதடையின்றி
+                                கிடைக்கிறது."</p>
+                            <h6 class="fw-bold text-dark mb-0">ரா. மீனாட்சி</h6>
+                            <small class="text-muted">புதுக்கோட்டை கிராமம்</small>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 text-center bg-white h-100 mx-2">
+                            <i class="fa-solid fa-quote-left fs-3 text-warning mb-3"></i>
+                            <p class="text-secondary small mb-3">"மனுவின் நிலையை ஆன்லைனில் அறியும் வசதி மிகவும்
+                                பயனுள்ளதாக இருக்கிறது. வெளிப்படையான நிர்வாகத்திற்கு இது ஒரு சிறந்த எடுத்துக்காட்டு."</p>
+                            <h6 class="fw-bold text-dark mb-0">கே. வினோத்</h6>
+                            <small class="text-muted">மேல ஊர்</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination mt-4 position-relative"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title text-dark position-relative d-inline-block pb-3">அடிக்கடி கேட்கப்படும்
+                    கேள்விகள் (FAQ)</h2>
+                <p class="text-muted">பொதுமக்கள் பொதுவாக அறிய விரும்பும் சந்தேகங்கள் மற்றும் தெளிவுகள்</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-9" data-aos="fade-up" data-aos-delay="100">
+                    <div class="accordion accordion-flush shadow-sm rounded-4 overflow-hidden border" id="faqAccordion">
+                        <!-- FAQ 1 -->
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold text-dark bg-white fs-7 collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    1. இணையதளம் மூலம் புகாரை எவ்வாறு பதிவு செய்வது?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary fs-7 bg-light">
+                                    எங்களது முகப்பு பக்கத்தில் உள்ள "குறை பதிவு" படிவத்திற்குச் சென்று, உங்கள் பெயர்,
+                                    அலைபேசி எண், வார்டு எண் மற்றும் புகாரின் விவரங்களை பூர்த்தி செய்து 'மனு சமர்ப்பி'
+                                    பொத்தானை அழுத்தினால் போதுமானது.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ 2 -->
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold text-dark bg-white fs-7 collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    2. சமர்ப்பிக்கப்பட்ட மனுவின் மீது எவ்வளவு நேரத்திற்குள் நடவடிக்கை எடுக்கப்படும்?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary fs-7 bg-light">
+                                    அவசரத் தேவைகளாக இருக்கும் பட்சத்தில் (குடிநீர், தெருவிளக்கு பழுது) 24 முதல் 48 மணி
+                                    நேரத்திற்குள்ளும், இதர உள்கட்டமைப்பு சார்ந்த பெரிய கோரிக்கைகள் குறிப்பிட்ட
+                                    காலக்கெடுவுக்குள்ளும் தீர்க்கப்படும்.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ 3 -->
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold text-dark bg-white fs-7 collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    3. எனது மனுவின் தற்போதைய நிலையை எவ்வாறு கண்காணிப்பது?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary fs-7 bg-light">
+                                    மனு சமர்ப்பித்தவுடன் தங்களுக்கு ஒரு தனித்துவமான 'மனு எண்' (Complaint ID) திரையில்
+                                    தோன்றும். அதனை "மனு நிலை அறிதல்" பிரிவில் உள்ள தேடல் பெட்டியில் உள்ளிட்டு நிகழ்நேர
+                                    நிலையை அறியலாம்.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ 4 -->
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold text-dark bg-white fs-7 collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    4. இராஜேந்திரம் ஊராட்சியில் தற்போது என்னென்ன வளர்ச்சித் திட்டங்கள் நடக்கின்றன?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary fs-7 bg-light">
+                                    தற்போது சாலைகள் தரம் உயர்த்துதல், அனைத்து தெருக்களிலும் சூரியசக்தி விளக்குகள்
+                                    பொருத்துதல் மற்றும் புதிய மூடிய கழிவுநீர் வடிகால் அமைக்கும் பணிகள் தீவிரமாக
+                                    நடைபெற்று வருகின்றன.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ 5 -->
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold text-dark bg-white fs-7 collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    5. புகாருடன் புகைப்படங்களை இணைப்பது அவசியமா?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary fs-7 bg-light">
+                                    புகைப்படங்களை இணைப்பது கட்டாயமில்லை, எனினும் களப்பணி ஆய்வாளர்கள் பிரச்சனையின்
+                                    தீவிரத்தை எளிதில் புரிந்து கொண்டு விரைந்து செயல்பட இது பெரிதும் உதவும்.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ 6 -->
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold text-dark bg-white fs-7 collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq6">
+                                    6. பெண்களுக்கான சிறப்பு சுயதொழில் திட்டங்கள் ஏதேனும் உள்ளதா?
+                                </button>
+                            </h2>
+                            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary fs-7 bg-light">
+                                    ஆம், மகளிர் சுயஉதவிக் குழுக்கள் மூலம் தையல் பயிற்சி, சிறுதானிய உணவு தயாரிப்பு
+                                    மற்றும் கைவினைப் பொருட்கள் தயாரிப்பதற்கான பயிற்சிகளும், கடனுதவிகளும் வழங்கப்பட்டு
+                                    வருகின்றன.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ 7 -->
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold text-dark bg-white fs-7 collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq7">
+                                    7. ஊராட்சியின் அவசரத் தேவைகளுக்கு யாரைத் தொடர்பு கொள்ள வேண்டும்?
+                                </button>
+                            </h2>
+                            <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary fs-7 bg-light">
+                                    எங்களது தொடர்பு பக்கத்தில் கொடுக்கப்பட்டுள்ள ஊராட்சித் தலைவர் அல்லது செயலாளரின்
+                                    அதிகாரப்பூர்வ அலைபேசி எண்ணிற்கு நேரடியாகவோ அல்லது வாட்ஸ்அப் மூலமாகவோ தொடர்பு
+                                    கொள்ளலாம்.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ 8 -->
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold text-dark bg-white fs-7 collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq8">
+                                    8. இளைஞர்களுக்கான விளையாட்டு உள்கட்டமைப்பு வசதிகள் எப்போது மேம்படுத்தப்படும்?
+                                </button>
+                            </h2>
+                            <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary fs-7 bg-light">
+                                    இளைஞர் நலன் சார்ந்த திட்டத்தின்கீழ் கிராமப்புற பொது விளையாட்டு மைதானம்
+                                    சீரமைக்கப்பட்டு, நவீன உடற்பயிற்சி சாதனங்கள் நிறுவுவதற்கான ஆரம்ப கட்ட பணிகள்
+                                    வரவிருக்கும் மாதங்களில் திட்டமிடப்பட்டுள்ளது.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ 9 -->
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold text-dark bg-white fs-7 collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq9">
+                                    9. டிஜிட்டல் கிராமம் (Digital Village) திட்டம் என்றால் என்ன?
+                                </button>
+                            </h2>
+                            <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary fs-7 bg-light">
+                                    ஊராட்சி அலுவலக ஆவணங்களை கணினிமயமாக்குதல், சான்றிதழ்களுக்கு ஆன்லைனில் விண்ணப்பிக்கும்
+                                    வசதி மற்றும் கிராமங்களின் முக்கிய இடங்களில் இலவச வைஃபை (Wi-Fi) மையம் அமைப்பதே இதன்
+                                    நோக்கமாகும்.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ 10 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold text-dark bg-white fs-7 collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq10">
+                                    10. எங்களது கருத்துக்களை நேரடியாக தெரிவிக்க வாராந்திர கூட்டங்கள் உண்டா?
+                                </button>
+                            </h2>
+                            <div id="faq10" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary fs-7 bg-light">
+                                    ஆம், ஒவ்வொரு மாதமும் குறிப்பிட்ட நாட்களில் பொதுமக்கள் குறைதீர்க்கும் கிராம சபை
+                                    கூட்டங்கள் மற்றும் கலந்தாய்வுக் கூட்டங்கள் நடைபெறும். அதுகுறித்த அறிவிப்புகள்
+                                    மார்க்கியூ திரையில் முன்கூட்டியே வெளியிடப்படும்.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title text-dark position-relative d-inline-block pb-3">தொடர்புகொள்ள</h2>
+                <p class="text-muted">ஏதேனும் ஆலோசனைகள் அல்லது கேள்விகள் இருந்தால் எங்களை நேரடியாக அணுகவும்</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="card border-0 shadow rounded-4 p-4 h-100 bg-white text-dark">
+                        <h4 class="fw-bold mb-4 text-danger fs-5">தொடர்பு விவரங்கள்</h4>
+
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="contact-icon-box bg-light rounded-circle p-2 text-danger text-center me-3"><i
+                                    class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">அலுவலக முகவரி:</h6>
+                                <p class="text-secondary small mb-0">ஊராட்சி மன்ற அலுவலகம், மெயின் ரோடு, இராஜேந்திரம்,
+                                    தமிழ்நாடு - 639106.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="contact-icon-box bg-light rounded-circle p-2 text-danger text-center me-3"><i
+                                    class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">அலைபேசி:</h6>
+                                <p class="text-secondary small mb-0">+91 98765 43210 , +91 98765 43211</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="contact-icon-box bg-light rounded-circle p-2 text-danger text-center me-3"><i
+                                    class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">மின்னஞ்சல்:</h6>
+                                <p class="text-secondary small mb-0">tvkrajendram@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start mb-4">
+                            <div class="contact-icon-box bg-light rounded-circle p-2 text-danger text-center me-3"><i
+                                    class="fa-solid fa-clock"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">வேலை நேரங்கள்:</h6>
+                                <p class="text-secondary small mb-0">திங்கள் - சனி: காலை 09:00 - மாலை 05:45</p>
+                            </div>
+                        </div>
+
+                        <!-- Map Placeholder Embed Code -->
+                        <div class="map-container overflow-hidden rounded-3 border h-200px">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62683.19323136709!2d78.3610991!3d10.9066601!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baa260dbbffffff%3A0x6b4db63f69528ff2!2sRajendram%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000"
+                                class="w-100 h-100 border-0" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="card border-0 shadow rounded-4 p-4 p-sm-5 bg-white text-dark">
+                        <h4 class="fw-bold mb-4 text-danger fs-5">கருத்து பெட்டி</h4>
+                        <form id="contactForm" class="row g-3" novalidate>
+                            <div class="col-md-6">
+                                <label class="form-label small font-semibold">பெயர் *</label>
+                                <input type="text" class="form-control" required placeholder="உங்கள் பெயர்">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small font-semibold">மின்னஞ்சல் முகவரி</label>
+                                <input type="email" class="form-control" placeholder="name@example.com">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small font-semibold">பொருள் *</label>
+                                <input type="text" class="form-control" required
+                                    placeholder="தொடர்பு கொள்வதற்கான காரணம்">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small font-semibold">செய்தி/கருத்து *</label>
+                                <textarea class="form-control" rows="5" required
+                                    placeholder="தங்கள் கருத்துக்களை விரிவாக எழுதவும்..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit"
+                                    class="btn btn-danger btn-lg px-4 fs-7 ripple-effect text-white border-0 shadow">அனுப்புக
+                                    <i class="fa-solid fa-paper-plane ms-1"></i></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="bg-[#e49452] text-[#e49452] pt-5 pb-3 font-poppins">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-md-6 col-lg-4">
+                    <h5 class="text-[#e49452] fw-bold mb-3">தமிழக வெற்றிக் கழகம்</h5>
+                    <p class="small text-[#e49452] mb-3 lh-base">இராஜேந்திரம் ஊராட்சிப் பகுதிகளில் தூய்மையான,
+                        வெளிப்படையான மாற்று அரசியலை முன்னெடுத்து மக்கள் பணிகளை செம்மையாக செய்து வரும் அதிகாரப்பூர்வ
+                        மக்கள் தளம்.</p>
+                    <div class="d-flex gap-2 footer-social-icons">
+                        <a href="#" class="btn btn-sm btn-outline-light rounded-circle border-secondary"
+                            style="color:#1877F2;">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <!-- <a href="#" class="btn btn-sm btn-outline-light rounded-circle border-secondary"
+                            style="color:#000000;">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a> -->
+
+                        <a href="#" class="btn btn-sm btn-outline-light rounded-circle border-secondary"
+                            style="color:#E4405F;">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="#" class="btn btn-sm btn-outline-light rounded-circle border-secondary"
+                            style="color:#FF0000;">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="text-[#e49452] fw-bold mb-3" data-i18n="footer.quickLinks">விரைவு இணைப்புகள்</h6>
+                    <ul class="list-unstyled small footer-links-list">
+                        <li class="mb-2"><a href="#hero" class="text-[#e49452] text-decoration-none" data-i18n="nav.home">முகப்பு</a></li>
+                        <li class="mb-2"><a href="#about" class="text-[#e49452] text-decoration-none" data-i18n="nav.about">எங்களை பற்றி</a>
+                        </li>
+                        <li class="mb-2"><a href="#projects" class="text-[#e49452] text-decoration-none" data-i18n="nav.projects">திட்டங்கள்</a>
+                        </li>
+                        <li class="mb-2"><a href="#grievance" class="text-[#e49452] text-decoration-none" data-i18n="nav.complaint">குறை பதிவு</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="text-[#e49452] fw-bold mb-3">முக்கிய தளங்கள்</h6>
+                    <ul class="list-unstyled small footer-links-list">
+                        <li class="mb-2"><a href="#" class="text-[#e49452] text-decoration-none">தமிழக அரசு</a></li>
+                        <li class="mb-2"><a href="#" class="text-[#e49452] text-decoration-none">தேர்தல் ஆணையம்</a></li>
+                        <li class="mb-2"><a href="#" class="text-[#e49452 text-decoration-none">டிஜிட்டல் இந்தியா</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="text-[#e49452 text-decoration-none">விதிமுறைகள்</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <h6 class="text-[#e49452 fw-bold mb-3">செய்தி மடல் (Newsletter)</h6>
+                    <p class="small text-[#e49452 mb-3">ஊராட்சியின் முக்கிய அறிவிப்புகளை உங்கள் மின்னஞ்சலில் நேரடியாகப்
+                        பெற இணையுங்கள்.</p>
+                    <div class="input-group mb-3 shadow-sm rounded-pill overflow-hidden p-0 border border-secondary">
+                        <input type="email"
+                            class="form-control bg-transparent border-0 px-3 text-[#e49452 placeholder-secondary text-sm"
+                            placeholder="உங்கள் மின்னஞ்சல்">
+                        <button class="btn btn-warning border-0 text-dark fw-bold px-3 fs-7" type="button">இணை</button>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-secondary mb-3">
+
+            <div class="row align-items-center g-2 small">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2026 தமிழக வெற்றிக் கழகம் - இராஜேந்திரம் ஊராட்சி. அனைத்து உரிமைகளும்
+                        பாதுகாக்கப்பட்டவை.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0 text-[#e49452]">Designed with <i
+                            class="fa-solid fa-heart text-danger fs-8 animate-pulse"></i> by <a href="#"
+                            class="text-[#e49452] text-decoration-none fw-semibold">TVK Tech Team</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Trigger Actions (Call, WhatsApp, Grievance Modal Quick Trigger) -->
+    <div class="floating-triggers position-fixed bottom-0 end-0 m-3 z-index-top d-flex flex-column gap-2">
+        <!-- <a href="tel:+919876543210"
+            class="btn btn-success rounded-circle shadow-lg d-flex align-items-center justify-content-center floating-btn text-white"
+            title="Call Now"><i class="fa-solid fa-phone"></i></a>
+        <a href="https://wa.me/919876543210" target="_blank"
+            class="btn btn-teal rounded-circle shadow-lg d-flex align-items-center justify-content-center floating-btn text-white"
+            title="WhatsApp Support" style="background-color: #25d366;"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#grievance"
+            class="btn btn-danger rounded-circle shadow-lg d-flex align-items-center justify-content-center floating-btn text-white"
+            title="File Complaint"><i class="fa-solid fa-pen-nib"></i></a> -->
+        <button id="backToTop"
+            class="btn btn-dark rounded-circle shadow-lg d-none align-items-center justify-content-center floating-btn text-white"
+            title="Back to Top"><i class="fa-solid fa-arrow-up"></i></button>
+    </div>
+
+    <!-- Script Resource Assemblies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Section-specific JavaScript Files -->
+    <script src="js/global.js"></script>
+    <script src="js/hero.js"></script>
+    <script src="js/grievance.js"></script>
+    <script src="js/status.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/team.js"></script>
+    <script src="js/testimonials.js"></script>
+    <script src="js/contact.js"></script>
+</body>
+
+</html>

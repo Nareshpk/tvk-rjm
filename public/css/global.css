@@ -426,7 +426,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Background Image-க்கு மேல் எழுத்துக்கள் பளிச்சென்று தெரிய நிழல் அடுக்கு */
 .tvk-flag-text-shadow {
-    filter: drop-shadow(0px 3px 5px rgba(0, 0, 0, 0.9));
+    filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0.9));
 }
 
 /* Pulse Keyframes for Footer Hearts */
