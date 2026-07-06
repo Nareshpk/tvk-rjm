@@ -1,0 +1,17 @@
+/* ======================================================
+   FOOTER SECTION
+====================================================== */
+.footer-social-icons .btn {
+    transition: all 0.3s ease;
+}
+.footer-social-icons .btn:hover {
+    transform: translateY(-3px);
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+.footer-links-list a {
+    transition: color 0.2s ease;
+}
+.footer-links-list a:hover {
+    color: var(--accent-color) !important;
+}

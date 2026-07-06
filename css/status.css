@@ -1,0 +1,19 @@
+/* ======================================================
+   STATUS SECTION
+====================================================== */
+/* Track Complaint Status Timeline Structural Blueprint */
+.timeline-wrapper { padding-left: 30px; }
+.timeline-line {
+    position: absolute;
+    left: 15px; top: 0; bottom: 0;
+    width: 2px;
+    background-color: var(--border-color-soft);
+    z-index: 1;
+}
+.timeline-step { z-index: 2; }
+.step-icon {
+    width: 32px; height: 32px;
+    position: absolute;
+    left: -31px; top: 0;
+    font-size: 0.85rem;
+}

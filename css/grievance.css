@@ -1,0 +1,7 @@
+/* ======================================================
+   GRIEVANCE SECTION
+====================================================== */
+.validation-form-card {
+    border: 1px solid var(--border-color-soft) !important;
+    background-color: var(--bg-primary);
+}

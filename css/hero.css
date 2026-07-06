@@ -1,0 +1,489 @@
+/* ======================================================
+   HERO SECTION - MODERN DESIGN WITH BG IMAGE
+====================================================== */
+.hero-section {
+    min-height: 100vh;
+    background: 
+        linear-gradient(135deg, rgba(102, 126, 234, 0.85) 0%, rgba(118, 75, 162, 0.85) 50%, rgba(240, 147, 251, 0.85) 100%),
+        url('../images/bg2.jpeg') center/cover no-repeat fixed;
+    background-attachment: fixed;
+    background-blend-mode: overlay;
+    animation: gradientShift 15s ease infinite;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Background Image Overlay */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        url('data:image/svg+xml,%3Csvg width="100" height="100" xmlns="http://www.w3.org/2000/svg"%3E%3Cdefs%3E%3CpatternId="grid" width="100" height="100" patternUnits="userSpaceOnUse"%3E%3Cpath d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/%3E%3C/pattern%3E%3C/defs%3E%3Crect width="100" height="100" fill="%23667eea" fill-opacity="0.1"/%3E%3Crect width="100" height="100" fill="url(%23grid)"/%3E%3C/svg%3E');
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Enhanced Gradient Overlay */
+.hero-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 15% 30%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 85% 70%, rgba(240, 147, 251, 0.2) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    animation: slideInLeft 1s ease-out;
+}
+
+.hero-content h2 {
+    text-align: center;
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.3),
+        0 4px 8px rgba(0, 0, 0, 0.2),
+        0 8px 16px rgba(0, 0, 0, 0.15);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+    animation: slideInDown 0.8s ease-out;
+}
+
+.hero-content h3 {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 1.5px;
+    text-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.25),
+        0 4px 8px rgba(0, 0, 0, 0.15);
+    animation: slideInUp 0.8s ease-out 0.2s backwards;
+}
+
+/* ======================================================
+   TOP LEADERS - MODERN DESIGN
+====================================================== */
+
+.top-leaders {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 16px;
+    z-index: 20;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInDown 0.8s ease-out 0.3s backwards;
+}
+
+.top-leaders img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    background: white;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+    filter: brightness(0.95);
+}
+
+.top-leaders img:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    filter: brightness(1.05);
+    border-color: rgba(255, 255, 255, 1);
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ======================================================
+   RIGHT LEADERS - MODERN DESIGN
+====================================================== */
+
+.right-leaders {
+    position: absolute;
+    right: 25px;
+    top: 20px;
+    width: 320px;
+    height: 760px;
+    z-index: 20;
+    animation: fadeInRight 1s ease-out 0.5s backwards;
+}
+
+@media (max-width: 991.98px) {
+    .right-leaders {
+        position: relative;
+        right: auto;
+        top: auto;
+        width: 100%;
+        height: auto;
+        display: flex !important;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 3rem;
+        animation: none;
+    }
+}
+
+/* Common */
+.leader {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@media (max-width: 991.98px) {
+    .leader {
+        position: relative;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Images */
+.matrix-box {
+    overflow: hidden;
+    background: white;
+    border-radius: 16px;
+    padding: 3px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.matrix-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 13px;
+    filter: brightness(0.98);
+    transition: all 0.3s ease;
+}
+
+.leader:hover .matrix-box {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    transform: translateY(-6px);
+}
+
+.leader:hover .matrix-box img {
+    filter: brightness(1.05);
+    transform: scale(1.03);
+}
+
+/* Text */
+.leader-info {
+    margin-top: 10px;
+    width: 220px;
+    background: rgba(30, 30, 30, 0.95);
+    color: white;
+    text-align: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    line-height: 1.6;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.leader-info span {
+    color: #ffc107;
+    font-weight: 700;
+    display: block;
+    margin-top: 4px;
+}
+
+.leader:hover .leader-info {
+    background: rgba(30, 30, 30, 0.98);
+    border-color: rgba(255, 193, 7, 0.3);
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ======================================================
+   POSITIONS
+====================================================== */
+
+/* Leader 1 */
+.leader1 {
+    right: 0;
+    top: 0;
+}
+.leader1 .matrix-box {
+    width: 165px;
+    height: 190px;
+}
+
+@media (max-width: 991.98px) {
+    .leader1 {
+        right: auto;
+        top: auto;
+    }
+    .leader1 .matrix-box {
+        width: 140px;
+        height: 160px;
+    }
+}
+
+/* Leader 2 */
+.leader2 {
+    left: -200px;
+    top: 250px;
+}
+.leader2 .matrix-box {
+    width: 125px;
+    height: 145px;
+}
+
+@media (max-width: 991.98px) {
+    .leader2 {
+        left: auto;
+        top: auto;
+    }
+    .leader2 .matrix-box {
+        width: 110px;
+        height: 130px;
+    }
+}
+
+/* Leader 3 */
+.leader3 {
+    right: 25px;
+    top: 360px;
+}
+.leader3 .matrix-box {
+    width: 110px;
+    height: 130px;
+}
+
+@media (max-width: 991.98px) {
+    .leader3 {
+        right: auto;
+        top: auto;
+    }
+    .leader3 .matrix-box {
+        width: 100px;
+        height: 120px;
+    }
+}
+
+/* Leader 4 */
+.leader4 {
+    left: 0;
+    bottom: 10px;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+.leader4 .matrix-box {
+    width: 95px;
+    height: 115px;
+}
+.leader4 .leader-info {
+    width: 185px;
+    margin-top: 0;
+    text-align: left;
+}
+
+@media (max-width: 991.98px) {
+    .leader4 {
+        left: auto;
+        bottom: auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+    .leader4 .matrix-box {
+        width: 90px;
+        height: 110px;
+    }
+    .leader4 .leader-info {
+        width: 160px;
+        margin-top: 8px;
+        text-align: center;
+    }
+}
+
+/* ======================================================
+   STATS
+====================================================== */
+.stats-grid {
+    max-width: 900px;
+    margin-top: 60px;
+    justify-content: center;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.glass-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 50px 0 rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.glass-card:hover::before {
+    left: 100%;
+}
+
+.counter {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover .counter {
+    transform: scale(1.1);
+}
+
+/* ======================================================
+   BUTTON STYLES IN HERO
+====================================================== */
+.hero-content .btn {
+    font-size: 1.05rem;
+    padding: 0.95rem 2.5rem;
+    border-radius: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.hero-content .btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.hero-content .btn:hover::before {
+    left: 100%;
+}
+
+.hero-content .btn i {
+    transition: transform 0.3s ease;
+}
+
+.hero-content .btn:hover i {
+    transform: rotate(360deg) scale(1.2);
+}

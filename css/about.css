@@ -1,0 +1,21 @@
+/* ======================================================
+   ABOUT SECTION
+====================================================== */
+.about-img-box {
+    position: relative;
+}
+.about-floating-card {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    margin: 1rem;
+    padding: 1rem;
+    border-left: 5px solid var(--primary-color);
+}
+
+.target-features .p-2 {
+    transition: transform 0.2s ease;
+}
+.target-features .p-2:hover {
+    transform: translateY(-2px);
+}

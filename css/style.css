@@ -1,0 +1,22 @@
+/* ======================================================
+   DEPRECATED FILE - STYLES MOVED TO SECTION-SPECIFIC FILES
+====================================================== */
+/*
+This file has been deprecated. All styles have been moved to section-specific CSS files:
+- global.css (Global styles, variables, utilities)
+- hero.css (Hero section styles)
+- about.css (About section styles)
+- projects.css (Projects section styles)
+- grievance.css (Grievance form styles)
+- status.css (Status tracking styles)
+- news.css (News section styles)
+- gallery.css (Gallery section styles)
+- team.css (Team section styles)
+- testimonials.css (Testimonials section styles)
+- faq.css (FAQ section styles)
+- contact.css (Contact section styles)
+- footer.css (Footer section styles)
+- responsive.css (Responsive styles)
+
+Please update your HTML to reference the new section-specific CSS files.
+*/

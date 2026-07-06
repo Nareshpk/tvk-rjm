@@ -1,0 +1,52 @@
+/* ======================================================
+   PROJECTS SECTION
+====================================================== */
+.project-card {
+    border: 1px solid var(--border-color-soft) !important;
+    background-color: var(--bg-primary);
+    border-radius: var(--border-radius) !important;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease;
+    box-shadow: var(--shadow-md);
+}
+
+.project-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-xl) !important;
+}
+
+.project-card .card-img-top {
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .card-img-top {
+    transform: scale(1.08);
+}
+
+.project-card .card-body {
+    padding: 1.5rem;
+}
+
+.project-card .card-title {
+    font-weight: 700;
+    color: var(--text-color-main);
+    margin-bottom: 0.75rem;
+}
+
+.project-card .card-text {
+    color: var(--text-color-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.progress-sm {
+    height: 8px;
+    border-radius: 10px;
+    background-color: var(--border-color-soft);
+    overflow: hidden;
+}
+
+.progress-bar {
+    border-radius: 10px;
+    transition: width 1s ease-in-out;
+}

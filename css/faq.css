@@ -1,0 +1,8 @@
+/* ======================================================
+   FAQ SECTION
+====================================================== */
+/* Accordion Overrides */
+.accordion-button:not(.collapsed) {
+    background-color: rgba(211, 47, 47, 0.08);
+    color: var(--primary-color) !important;
+}

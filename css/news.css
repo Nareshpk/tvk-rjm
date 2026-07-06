@@ -1,0 +1,52 @@
+/* ======================================================
+   NEWS SECTION
+====================================================== */
+.news-card {
+    border: 1px solid var(--border-color-soft) !important;
+    background-color: var(--bg-primary);
+    border-radius: var(--border-radius) !important;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease;
+    box-shadow: var(--shadow-md);
+}
+
+.news-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-xl) !important;
+}
+
+.news-card .card-img-top {
+    transition: transform 0.5s ease;
+}
+
+.news-card:hover .card-img-top {
+    transform: scale(1.08);
+}
+
+.news-card .card-body {
+    padding: 1.5rem;
+}
+
+.news-card .card-title {
+    font-weight: 700;
+    color: var(--text-color-main);
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+}
+
+.news-card .card-text {
+    color: var(--text-color-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.read-more-link {
+    color: var(--primary-color);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.read-more-link:hover {
+    color: var(--primary-dark);
+    transform: translateX(5px);
+}
