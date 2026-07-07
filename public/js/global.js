@@ -10,7 +10,7 @@ const translations = {
         "nav.about": "எங்களை பற்றி",
         "nav.projects": "திட்டங்கள்",
         "nav.grievance": "மக்கள் குறைகள்",
-        "nav.status": "குறைகள் நிலை",
+        "nav.status": "மனு நிலை அறிதல்",
         "nav.news": "செய்திகள்",
         "nav.gallery": "புகைப்படங்கள்",
         "nav.team": "குழு",

@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /grievances/{document} {
+      allow create: if request.resource.data.keys().hasAll(['complaintId', 'name', 'mobile', 'village', 'wardNumber', 'category', 'priority', 'description', 'location', 'status', 'createdAt']);
+      allow read: if true;
+      allow update, delete: if false;
+    }
+
+    match /complaints/{document} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'mobile', 'village', 'wardNumber', 'category', 'description', 'location', 'priority', 'status', 'createdAt']);
+      allow read: if true;
+      allow update, delete: if false;
+    }
+  }
+}
