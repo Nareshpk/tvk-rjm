@@ -2,7 +2,7 @@
    TESTIMONIALS SECTION JAVASCRIPT
 ====================================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("componentsLoaded", function () {
     
     // Testimonial Swiper Initialization
     if (typeof Swiper !== "undefined") {

@@ -1,0 +1,110 @@
+    <!-- People Grievance Section -->
+    <section id="grievance" class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title text-dark position-relative d-inline-block pb-3" data-i18n="grievance.title">
+                    மக்கள் குறைகள் தீர்ப்பு படிவம்
+                </h2>
+                <p class="text-muted" data-i18n="grievance.description">தங்களின் குறைகளை இங்கு சமர்ப்பிக்கவும். 48 மணி
+                    நேரத்திற்குள் உரிய நடவடிக்கை
+                    எடுக்கப்படும்.</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card border-0 shadow rounded-4 p-4 p-sm-5 validation-form-card">
+                        <form id="grievanceForm" class="row g-3" novalidate>
+                            <div class="col-md-6">
+                                <label for="gName" class="form-label text-dark small font-semibold">முழு பெயர் (Name)
+                                    *</label>
+                                <input type="text" class="form-control" id="gName" required placeholder="உங்கள் பெயர்">
+                                <div class="invalid-feedback fs-8">தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gMobile" class="form-label text-dark small font-semibold">அலைபேசி எண்
+                                    (Mobile) *</label>
+                                <input type="tel" class="form-control" id="gMobile" pattern="[6-9][0-9]{9}" required
+                                    placeholder="9876543210">
+                                <div class="invalid-feedback fs-8">சரியான 10 இலக்க அலைபேசி எண்ணை உள்ளிடவும்.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gVillage" class="form-label text-dark small font-semibold">கிராமம் (Village)
+                                    *</label>
+                                <select class="form-select" id="gVillage" required>
+                                    <option value="" selected disabled>தேர்வு செய்யவும்</option>
+                                    <option value="tpl">தண்ணீர்ப்பள்ளி</option>
+                                    <option value="rjm">இராஜேந்திரம்</option>
+                                    <option value="parli">பரளி</option>
+                                    <option value="kpalli">கருங்கலாபள்ளி</option>
+                                    <option value="kallupatti">கல்லுப்பட்டி </option>
+                                    <option value="valanthur">வாலாந்தூர்</option>
+                                </select>
+                                <div class="invalid-feedback fs-8">கிராமத்தை தேர்வு செய்யவும்.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gWard" class="form-label text-dark small font-semibold">வார்டு எண் (Ward
+                                    Number) *</label>
+                                <input type="number" class="form-control" id="gWard" min="1" max="15" required
+                                    placeholder="எடுத்துக்காட்டு: 5">
+                                <div class="invalid-feedback fs-8">சரியான வார்டு எண்ணை (1-15) உள்ளிடவும்.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gCategory" class="form-label text-dark small font-semibold">குறை பிரிவு
+                                    (Category) *</label>
+                                <select class="form-select" id="gCategory" required>
+                                    <option value="" selected disabled>பிரிவை தேர்வு செய்யவும்</option>
+                                    <option value="water">குடிநீர் பிரச்சனை</option>
+                                    <option value="light">தெருவிளக்கு பழுது</option>
+                                    <option value="road">சாலை சீரமைப்பு</option>
+                                    <option value="drainage">சாக்கடை அடைப்பு</option>
+                                    <option value="others">இதர குறைகள்</option>
+                                </select>
+                                <div class="invalid-feedback fs-8">பிரிவை தேர்வு செய்யவும்.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gPriority" class="form-label text-dark small font-semibold">முன்னுரிமை
+                                    (Priority) *</label>
+                                <div class="d-flex gap-3 pt-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="priority" id="pHigh"
+                                            value="High" checked>
+                                        <label class="form-check-label text-dark small" for="pHigh">அவசரம்</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="priority" id="pMedium"
+                                            value="Medium">
+                                        <label class="form-check-label text-dark small" for="pMedium">சாதாரண</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="gDesc" class="form-label text-dark small font-semibold">குறையின் விவரம்
+                                    (Description) *</label>
+                                <textarea class="form-control" id="gDesc" rows="4" required
+                                    placeholder="தங்கள் குறைகளை தெளிவாக இங்கு விவரிக்கவும்..."></textarea>
+                                <div class="invalid-feedback fs-8">குறையின் விவரங்களை பதிவிடவும்.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gPhoto" class="form-label text-dark small font-semibold">புகைப்படம்
+                                    பதிவேற்றம் (Photo Upload)</label>
+                                <input type="file" class="form-control" id="gPhoto" accept="image/*">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gLocation" class="form-label text-dark small font-semibold">இடம்/முகவரி
+                                    (Location/Landmark) *</label>
+                                <input type="text" class="form-control" id="gLocation" required
+                                    placeholder="தெரு பெயர் அல்லது அடையாளம்">
+                                <div class="invalid-feedback fs-8">இருப்பிடத்தை உள்ளிடவும்.</div>
+                            </div>
+                            <div class="col-12 text-center mt-4">
+                                <button type="submit"
+                                    class="btn btn-danger btn-lg px-5 ripple-effect border-0 text-white shadow"><i
+                                        class="fa-solid fa-paper-plane me-2"></i><span data-i18n="grievance.submit">மனு
+                                        சமர்ப்பி</span></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>

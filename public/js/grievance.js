@@ -9,7 +9,7 @@ import {
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("componentsLoaded", function () {
     const grievanceForm = document.getElementById("grievanceForm");
 
     if (grievanceForm) {

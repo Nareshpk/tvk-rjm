@@ -2,7 +2,7 @@
    GALLERY SECTION JAVASCRIPT
 ====================================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("componentsLoaded", function () {
     
     // Lightbox Functional Controls & Card Category Filter System
     const filterButtons = document.querySelectorAll(".filter-btn");

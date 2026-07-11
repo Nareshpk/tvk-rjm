@@ -2,7 +2,7 @@
    HERO SECTION JAVASCRIPT
 ====================================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("componentsLoaded", function () {
     
     // Typing Animation Engine Inside Hero
     const typingSpan = document.getElementById("typing-text");

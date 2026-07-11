@@ -2,7 +2,7 @@
    CONTACT SECTION JAVASCRIPT
 ====================================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("componentsLoaded", function () {
     
     // Contact Form Validation
     const contactForm = document.getElementById("contactForm");

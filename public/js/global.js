@@ -107,7 +107,7 @@ function applyTranslations(lang = 'ta') {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    
+
     // Preloader Close Sequence
     const preloader = document.getElementById("preloader");
     if (preloader) {
@@ -118,6 +118,12 @@ document.addEventListener("DOMContentLoaded", function () {
         // Backup release trigger if window load state delays
         setTimeout(() => { if(preloader.style.display !== "none") preloader.style.display = "none"; }, 2500);
     }
+});
+
+// Everything below depends on elements that live inside the fetch-loaded
+// components (navbar, footer, etc.), so it must wait until the loader has
+// injected them rather than firing on the native DOMContentLoaded event.
+document.addEventListener("componentsLoaded", function () {
 
     // Theme Toggle Manager (Dark / Light Engine)
     const themeToggleBtn = document.getElementById("themeToggle");

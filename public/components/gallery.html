@@ -1,0 +1,90 @@
+    <!-- Gallery Section (With Filtering & Custom Lightbox) -->
+    <section id="gallery" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title text-dark position-relative d-inline-block pb-3">புகைப்பட தொகுப்பு</h2>
+                <p class="text-muted">ஊராட்சியில் நடைபெற்ற களப்பணிகள் மற்றும் மக்கள் கூட்டங்களின் தொகுப்புகள்</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" data-aos="fade-up">
+                <button class="btn btn-sm btn-outline-danger filter-btn active" data-filter="all">அனைத்தும்</button>
+                <button class="btn btn-sm btn-outline-danger filter-btn" data-filter="road">சாலைகள்</button>
+                <button class="btn btn-sm btn-outline-danger filter-btn" data-filter="water">குடிநீர்</button>
+                <button class="btn btn-sm btn-outline-danger filter-btn" data-filter="events">நிகழ்வுகள்</button>
+                <button class="btn btn-sm btn-outline-danger filter-btn" data-filter="meetings">கூட்டங்கள்</button>
+            </div>
+
+            <!-- Grid Items -->
+            <div class="row g-3 gallery-container" data-aos="fade-up" data-aos-delay="100">
+                <div class="col-6 col-md-4 gallery-item" data-category="road">
+                    <div class="gallery-card overflow-hidden rounded-3 position-relative cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1544984243-ec57ea16fe25?auto=format&fit=crop&w=600&q=80"
+                            class="w-100 h-200px object-fit-cover transition-all" alt="Road Image">
+                        <div
+                            class="gallery-hover-overlay position-absolute inset-0 d-flex align-items-center justify-content-center bg-dark bg-opacity-70 opacity-0 transition-all text-white">
+                            <i class="fa-solid fa-magnifying-glass-plus fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 gallery-item" data-category="water">
+                    <div class="gallery-card overflow-hidden rounded-3 position-relative cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=600&q=80"
+                            class="w-100 h-200px object-fit-cover transition-all" alt="Water Image">
+                        <div
+                            class="gallery-hover-overlay position-absolute inset-0 d-flex align-items-center justify-content-center bg-dark bg-opacity-70 opacity-0 transition-all text-white">
+                            <i class="fa-solid fa-magnifying-glass-plus fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 gallery-item" data-category="events">
+                    <div class="gallery-card overflow-hidden rounded-3 position-relative cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80"
+                            class="w-100 h-200px object-fit-cover transition-all" alt="Event Image">
+                        <div
+                            class="gallery-hover-overlay position-absolute inset-0 d-flex align-items-center justify-content-center bg-dark bg-opacity-70 opacity-0 transition-all text-white">
+                            <i class="fa-solid fa-magnifying-glass-plus fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 gallery-item" data-category="meetings">
+                    <div class="gallery-card overflow-hidden rounded-3 position-relative cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80"
+                            class="w-100 h-200px object-fit-cover transition-all" alt="Meeting Image">
+                        <div
+                            class="gallery-hover-overlay position-absolute inset-0 d-flex align-items-center justify-content-center bg-dark bg-opacity-70 opacity-0 transition-all text-white">
+                            <i class="fa-solid fa-magnifying-glass-plus fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 gallery-item" data-category="road">
+                    <div class="gallery-card overflow-hidden rounded-3 position-relative cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&w=600&q=80"
+                            class="w-100 h-200px object-fit-cover transition-all" alt="Development Image">
+                        <div
+                            class="gallery-hover-overlay position-absolute inset-0 d-flex align-items-center justify-content-center bg-dark bg-opacity-70 opacity-0 transition-all text-white">
+                            <i class="fa-solid fa-magnifying-glass-plus fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 gallery-item" data-category="events">
+                    <div class="gallery-card overflow-hidden rounded-3 position-relative cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140e2b8?auto=format&fit=crop&w=600&q=80"
+                            class="w-100 h-200px object-fit-cover transition-all" alt="Event Image 2">
+                        <div
+                            class="gallery-hover-overlay position-absolute inset-0 d-flex align-items-center justify-content-center bg-dark bg-opacity-70 opacity-0 transition-all text-white">
+                            <i class="fa-solid fa-magnifying-glass-plus fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Lightbox Modal -->
+    <div id="customLightbox"
+        class="lightbox-modal d-none position-fixed inset-0 z-index-top bg-dark bg-opacity-95 d-flex align-items-center justify-content-center transition-all p-3">
+        <button id="closeLightbox" class="position-absolute top-0 end-0 m-4 btn text-white fs-2 border-0"><i
+                class="fa-solid fa-xmark"></i></button>
+        <img id="lightboxImg" src="" class="img-fluid rounded shadow-lg max-h-85vh" alt="Enlarged View">
+    </div>

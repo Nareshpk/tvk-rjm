@@ -1,0 +1,73 @@
+/* ==========================================================================
+   TVK Portal — Design Tokens
+   All colors, spacing, radii and shadows are defined here so every other
+   stylesheet (and Bootstrap itself, via CSS variable overrides) stays in
+   sync with a single source of truth.
+   ========================================================================== */
+
+:root {
+  /* Brand colors */
+  --tvk-primary: #A4001D;
+  --tvk-primary-dark: #780015;
+  --tvk-primary-light: #C4243F;
+  --tvk-secondary: #E49452;
+  --tvk-secondary-dark: #CC7936;
+  --tvk-secondary-light: #F0B27E;
+
+  /* Neutrals */
+  --tvk-white: #FFFFFF;
+  --tvk-bg: #FFFFFF;
+  --tvk-bg-soft: #FBF5F0;
+  --tvk-bg-muted: #F4F0ED;
+  --tvk-text: #221415;
+  --tvk-text-muted: #6B5C5C;
+  --tvk-border: #ECE1DC;
+
+  /* Feedback colors */
+  --tvk-success: #1E7A44;
+  --tvk-warning: #C77700;
+  --tvk-danger: #B3261E;
+  --tvk-info: #1C6E8C;
+
+  /* Typography */
+  --tvk-font-base: 'Noto Sans Tamil', 'Noto Sans', 'Segoe UI', system-ui, sans-serif;
+
+  /* Radius */
+  --tvk-radius-sm: 8px;
+  --tvk-radius-md: 14px;
+  --tvk-radius-lg: 22px;
+  --tvk-radius-pill: 999px;
+
+  /* Shadows (tinted with brand color instead of flat black) */
+  --tvk-shadow-sm: 0 2px 8px rgba(164, 0, 29, 0.07);
+  --tvk-shadow-md: 0 8px 24px rgba(164, 0, 29, 0.12);
+  --tvk-shadow-lg: 0 18px 44px rgba(164, 0, 29, 0.16);
+
+  /* Glass effect */
+  --tvk-glass-bg: rgba(255, 255, 255, 0.72);
+  --tvk-glass-border: rgba(255, 255, 255, 0.35);
+  --tvk-glass-blur: 14px;
+
+  /* Motion */
+  --tvk-transition-fast: 0.18s ease;
+  --tvk-transition: 0.3s ease;
+  --tvk-transition-slow: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --tvk-navbar-height: 68px;
+  --tvk-mobile-actionbar-height: 64px;
+  --tvk-container-max: 1280px;
+
+  /* Bootstrap variable overrides (Bootstrap 5.3 CSS-variable API) */
+  --bs-primary: var(--tvk-primary);
+  --bs-primary-rgb: 164, 0, 29;
+  --bs-secondary: var(--tvk-secondary);
+  --bs-secondary-rgb: 228, 148, 82;
+  --bs-body-font-family: var(--tvk-font-base);
+  --bs-body-color: var(--tvk-text);
+  --bs-body-bg: var(--tvk-bg);
+  --bs-link-color: var(--tvk-primary);
+  --bs-link-hover-color: var(--tvk-primary-dark);
+  --bs-border-radius: var(--tvk-radius-sm);
+  --bs-border-radius-lg: var(--tvk-radius-md);
+}

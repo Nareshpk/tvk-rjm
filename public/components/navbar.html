@@ -1,0 +1,60 @@
+    <!-- Announcement Marquee -->
+    <div class="announcement-marquee text-dark bg-light d-flex align-items-center">
+        <span class="badge bg-danger ms-3" data-i18n="announcement.badge">அறிவிப்பு</span>
+        <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+            <span data-i18n="announcement.text">ஊராட்சிக்குட்பட்ட பகுதிகளில் புதிய குடிநீர் குழாய்கள் அமைக்கும் பணிகள்
+                மற்றும் தெருவிளக்கு பராமரிப்பு பணிகள் தீவிரமாக நடைபெற்று வருகின்றன. பொதுமக்கள் தங்கள் குறைகளை குறை பதிவு
+                படிவத்தில் சமர்ப்பிக்கலாம்.</span>
+        </marquee>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top navbar-light bg-light shadow-sm transition-all">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <div class="brand-logo me-2">
+                    <img src="images/logo.png" alt="தமிழக வெற்றிக் கழகம் லோகோ">
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title fw-bold text-uppercase tvk-text-gradient">தமிழக வெற்றிக் கழகம்</span>
+                    <small class="brand-subtitle">இராஜேந்திரம் ஊராட்சி</small>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars-staggered text-dark fs-4"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-semibold">
+                    <li class="nav-item"><a class="nav-link active" href="#hero" data-i18n="nav.home">முகப்பு</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about" data-i18n="nav.about">எங்களை பற்றி</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects" data-i18n="nav.projects">திட்டங்கள்</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#grievance" data-i18n="nav.grievance">மக்கள்
+                            குறைகள்</a></li>
+                    <li class="nav-item"><a class="nav-link" href="status.html" data-i18n="nav.status">குறைகள் நிலை</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news" data-i18n="nav.news">செய்திகள்</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery" data-i18n="nav.gallery">புகைப்படங்கள்</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#team" data-i18n="nav.team">குழு</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="nav.contact">தொடர்புக்கு</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center ms-lg-3 gap-2">
+                    <!-- <div class="btn-group btn-group-sm" role="group" aria-label="Language switcher">
+                        <button class="btn btn-danger" type="button" data-lang-toggle="ta">தமிழ்</button>
+                        <button class="btn btn-outline-dark" type="button" data-lang-toggle="en">EN</button>
+                    </div> -->
+                    <button class="btn btn-sm btn-outline-dark" id="themeToggle" data-i18n-title="nav.themeTitle"
+                        title="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <a href="#grievance" class="btn btn-danger btn-sm ripple-effect text-white"><i
+                            class="fa-solid fa-pen-to-square me-1"></i><span data-i18n="nav.complaint">குறை
+                            பதிவு</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>

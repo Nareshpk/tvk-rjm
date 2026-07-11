@@ -1,0 +1,45 @@
+/* ==========================================================================
+   TVK Portal — Shared Animations
+   Kept minimal for the core shell; more keyframes are added as features
+   that need them (counters, scroll-progress, etc.) are built.
+   ========================================================================== */
+
+@keyframes tvk-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: tvk-fade-in-up var(--tvk-transition-slow) both;
+}
+
+.fade-in-up-delay-1 { animation-delay: 0.1s; }
+.fade-in-up-delay-2 { animation-delay: 0.2s; }
+.fade-in-up-delay-3 { animation-delay: 0.3s; }
+
+.hover-lift {
+  transition: transform var(--tvk-transition), box-shadow var(--tvk-transition);
+}
+
+.hover-lift:hover,
+.hover-lift:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--tvk-shadow-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
