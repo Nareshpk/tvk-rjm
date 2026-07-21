@@ -70,3 +70,9 @@ node_modules/
 
 .agents
 .claude
+node_modules/
+package-lock.json
+.env
+dist/
+build/
+.vscode

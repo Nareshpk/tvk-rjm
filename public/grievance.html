@@ -75,158 +75,276 @@
                                 <h4 class="mb-0"><i class="fas fa-file-alt me-2"></i>மனு பதிவு படிவம்</h4>
                             </div>
                             <div class="card-body">
-                                <form id="grievance-form" data-validate>
-                                    <!-- Personal Information -->
+                                <form id="grievance-form">
+                                    <!-- ============================================================
+                                         NEW: Submission Type Selector (Manu / Voice / Video)
+                                    ============================================================ -->
                                     <div class="mb-4">
+                                        <h5 class="text-primary mb-3"><i class="fas fa-list-check me-2"></i>மனு சமர்ப்பிக்கும் முறை</h5>
+                                        <div class="submission-type-selector" id="submissionTypeSelector">
+                                            <label class="submission-type-option" for="typeManu">
+                                                <input class="form-check-input" type="radio" name="submissionType" id="typeManu" value="manu" checked>
+                                                <span class="submission-type-icon">📝</span>
+                                                <span class="submission-type-label">எழுத்துப்பூர்வ மனு<br><small>(Manu)</small></span>
+                                            </label>
+                                            <label class="submission-type-option" for="typeVoice">
+                                                <input class="form-check-input" type="radio" name="submissionType" id="typeVoice" value="voice">
+                                                <span class="submission-type-icon">🎤</span>
+                                                <span class="submission-type-label">குரல் பதிவு<br><small>+ இருப்பிடம்</small></span>
+                                            </label>
+                                            <label class="submission-type-option" for="typeVideo">
+                                                <input class="form-check-input" type="radio" name="submissionType" id="typeVideo" value="video">
+                                                <span class="submission-type-icon">🎥</span>
+                                                <span class="submission-type-label">வீடியோ பதிவு<br><small>+ இருப்பிடம்</small></span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- ============================================================
+                                         Common Fields (shown for all 3 submission types)
+                                         NEW: "village" field added here (used by all three modes)
+                                    ============================================================ -->
+                                    <div class="mb-4" id="commonFields">
                                         <h5 class="text-primary mb-3"><i class="fas fa-user me-2"></i>தனிப்பட்ட தகவல்கள்</h5>
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-group mb-3">
-                                                    <label for="fullName">முழு பெயர் *</label>
-                                                    <input type="text" class="form-control" id="fullName" required placeholder="உங்கள் முழு பெயரை உள்ளிடவும்">
+                                                    <label for="fullName">முழு பெயர்</label>
+                                                    <input type="text" class="form-control" id="fullName" placeholder="உங்கள் முழு பெயரை உள்ளிடவும்">
                                                 </div>
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group mb-3">
-                                                    <label for="fatherName">தந்தையின் பெயர் *</label>
-                                                    <input type="text" class="form-control" id="fatherName" required placeholder="தந்தையின் பெயரை உள்ளிடவும்">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="form-group mb-3">
-                                                    <label for="mobile">மொபைல் எண் *</label>
-                                                    <input type="tel" class="form-control" id="mobile" required placeholder="10 இலக்க மொபைல் எண்">
+                                                    <label for="mobile">மொபைல் எண்</label>
+                                                    <input type="tel" class="form-control" id="mobile" maxlength="10" placeholder="10 இலக்க மொபைல் எண்">
                                                     <small class="text-muted">OTP இந்த எண்ணுக்கு அனுப்பப்படும்</small>
                                                 </div>
                                             </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group mb-3">
-                                                    <label for="email">மின்னஞ்சல்</label>
-                                                    <input type="email" class="form-control" id="email" placeholder="உங்கள் மின்னஞ்சல் முகவரி">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group mb-3">
-                                            <label for="aadhar">ஆதார் எண்</label>
-                                            <input type="text" class="form-control" id="aadhar" placeholder="12 இலக்க ஆதார் எண் (விரும்பினால்)">
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Address Information -->
-                                    <div class="mb-4">
-                                        <h5 class="text-primary mb-3"><i class="fas fa-map-marker-alt me-2"></i>முகவரி தகவல்கள்</h5>
-                                        <div class="form-group mb-3">
-                                            <label for="address">வீட்டு முகவரி *</label>
-                                            <textarea class="form-control" id="address" rows="3" required placeholder="உங்கள் முழு வீட்டு முகவரியை உள்ளிடவும்"></textarea>
                                         </div>
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-group mb-3">
-                                                    <label for="street">தெரு/வார்டு *</label>
-                                                    <input type="text" class="form-control" id="street" required placeholder="தெரு அல்லது வார்டு எண்">
+                                                    <label for="village">கிராமம்</label>
+                                                    <input type="text" class="form-control" id="village" placeholder="உங்கள் கிராமத்தின் பெயர்">
                                                 </div>
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group mb-3">
-                                                    <label for="ward">வார்டு எண் *</label>
-                                                    <select class="form-control" id="ward" required>
-                                                        <option value="">வார்டு தேர்வு செய்யவும்</option>
-                                                        <option value="1">வார்டு 1</option>
-                                                        <option value="2">வார்டு 2</option>
-                                                        <option value="3">வார்டு 3</option>
-                                                        <option value="4">வார்டு 4</option>
-                                                        <option value="5">வார்டு 5</option>
-                                                        <option value="6">வார்டு 6</option>
-                                                        <option value="7">வார்டு 7</option>
-                                                        <option value="8">வார்டு 8</option>
-                                                        <option value="9">வார்டு 9</option>
-                                                        <option value="10">வார்டு 10</option>
-                                                        <option value="11">வார்டு 11</option>
-                                                        <option value="12">வார்டு 12</option>
-                                                        <option value="13">வார்டு 13</option>
-                                                        <option value="14">வார்டு 14</option>
-                                                        <option value="15">வார்டு 15</option>
-                                                        <option value="16">வார்டு 16</option>
-                                                        <option value="17">வார்டு 17</option>
-                                                        <option value="18">வார்டு 18</option>
-                                                    </select>
+                                                    <label for="subject">மனு தலைப்பு</label>
+                                                    <input type="text" class="form-control" id="subject" placeholder="குறையின் தலைப்பை சுருக்கமாக உள்ளிடவும்">
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    
-                                    <!-- Grievance Details -->
-                                    <div class="mb-4">
-                                        <h5 class="text-primary mb-3"><i class="fas fa-exclamation-circle me-2"></i>குறை விவரங்கள்</h5>
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="form-group mb-3">
-                                                    <label for="category">குறை வகை *</label>
-                                                    <select class="form-control" id="category" required>
-                                                        <option value="">குறை வகையை தேர்வு செய்யவும்</option>
-                                                        <option value="road">சாலை / வடிகால்</option>
-                                                        <option value="water">குடிநீர்</option>
-                                                        <option value="electricity">மின்சாரம்</option>
-                                                        <option value="streetlight">தெரு விளக்கு</option>
-                                                        <option value="sanitation">சுகாதாரம்</option>
-                                                        <option value="health">சுகாதார வசதி</option>
-                                                        <option value="education">கல்வி</option>
-                                                        <option value="agriculture">விவசாயம்</option>
-                                                        <option value="welfare">நலன்புரி திட்டங்கள்</option>
-                                                        <option value="revenue">வருவாய்</option>
-                                                        <option value="other">மற்றவை</option>
-                                                    </select>
+
+                                    <!-- ============================================================
+                                         OPTION 1: Written Petition (Manu) only fields
+                                    ============================================================ -->
+                                    <div id="manuSection" class="submission-section">
+                                        <div class="mb-4">
+                                            <h5 class="text-primary mb-3"><i class="fas fa-id-card me-2"></i>கூடுதல் தகவல்கள்</h5>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group mb-3">
+                                                        <label for="fatherName">தந்தையின் பெயர்</label>
+                                                        <input type="text" class="form-control" id="fatherName" placeholder="தந்தையின் பெயரை உள்ளிடவும்">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group mb-3">
+                                                        <label for="email">மின்னஞ்சல்</label>
+                                                        <input type="email" class="form-control" id="email" placeholder="உங்கள் மின்னஞ்சல் முகவரி">
+                                                    </div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group mb-3">
-                                                    <label for="priority">முன்னுரிமை *</label>
-                                                    <select class="form-control" id="priority" required>
-                                                        <option value="">முன்னுரிமையை தேர்வு செய்யவும்</option>
-                                                        <option value="low">குறைந்த</option>
-                                                        <option value="medium">நடுத்தரம்</option>
-                                                        <option value="high">அதிக</option>
-                                                        <option value="urgent">அவசரம்</option>
-                                                    </select>
+                                            <div class="form-group mb-3">
+                                                <label for="aadhar">ஆதார் எண்</label>
+                                                <input type="text" class="form-control" id="aadhar" placeholder="12 இலக்க ஆதார் எண் (விரும்பினால்)">
+                                            </div>
+                                        </div>
+
+                                        <!-- Address Information -->
+                                        <div class="mb-4">
+                                            <h5 class="text-primary mb-3"><i class="fas fa-map-marker-alt me-2"></i>முகவரி தகவல்கள்</h5>
+                                            <div class="form-group mb-3">
+                                                <label for="address">வீட்டு முகவரி</label>
+                                                <textarea class="form-control" id="address" rows="3" placeholder="உங்கள் முழு வீட்டு முகவரியை உள்ளிடவும்"></textarea>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group mb-3">
+                                                        <label for="street">தெரு/வார்டு</label>
+                                                        <input type="text" class="form-control" id="street" placeholder="தெரு அல்லது வார்டு எண்">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group mb-3">
+                                                        <label for="ward">வார்டு எண்</label>
+                                                        <select class="form-control" id="ward">
+                                                            <option value="">வார்டு தேர்வு செய்யவும்</option>
+                                                            <option value="1">வார்டு 1</option>
+                                                            <option value="2">வார்டு 2</option>
+                                                            <option value="3">வார்டு 3</option>
+                                                            <option value="4">வார்டு 4</option>
+                                                            <option value="5">வார்டு 5</option>
+                                                            <option value="6">வார்டு 6</option>
+                                                            <option value="7">வார்டு 7</option>
+                                                            <option value="8">வார்டு 8</option>
+                                                            <option value="9">வார்டு 9</option>
+                                                            <option value="10">வார்டு 10</option>
+                                                            <option value="11">வார்டு 11</option>
+                                                            <option value="12">வார்டு 12</option>
+                                                            <option value="13">வார்டு 13</option>
+                                                            <option value="14">வார்டு 14</option>
+                                                            <option value="15">வார்டு 15</option>
+                                                            <option value="16">வார்டு 16</option>
+                                                            <option value="17">வார்டு 17</option>
+                                                            <option value="18">வார்டு 18</option>
+                                                        </select>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="form-group mb-3">
-                                            <label for="subject">பொருள் *</label>
-                                            <input type="text" class="form-control" id="subject" required placeholder="குறையின் பொருளை சுருக்கமாக உள்ளிடவும்">
+
+                                        <!-- Grievance Details -->
+                                        <div class="mb-4">
+                                            <h5 class="text-primary mb-3"><i class="fas fa-exclamation-circle me-2"></i>குறை விவரங்கள்</h5>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group mb-3">
+                                                        <label for="category">குறை வகை</label>
+                                                        <select class="form-control" id="category">
+                                                            <option value="">குறை வகையை தேர்வு செய்யவும்</option>
+                                                            <option value="road">சாலை / வடிகால்</option>
+                                                            <option value="water">குடிநீர்</option>
+                                                            <option value="electricity">மின்சாரம்</option>
+                                                            <option value="streetlight">தெரு விளக்கு</option>
+                                                            <option value="sanitation">சுகாதாரம்</option>
+                                                            <option value="health">சுகாதார வசதி</option>
+                                                            <option value="education">கல்வி</option>
+                                                            <option value="agriculture">விவசாயம்</option>
+                                                            <option value="welfare">நலன்புரி திட்டங்கள்</option>
+                                                            <option value="revenue">வருவாய்</option>
+                                                            <option value="other">மற்றவை</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group mb-3">
+                                                        <label for="priority">முன்னுரிமை</label>
+                                                        <select class="form-control" id="priority">
+                                                            <option value="">முன்னுரிமையை தேர்வு செய்யவும்</option>
+                                                            <option value="low">குறைந்த</option>
+                                                            <option value="medium">நடுத்தரம்</option>
+                                                            <option value="high">அதிக</option>
+                                                            <option value="urgent">அவசரம்</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group mb-3">
+                                                <label for="description">குறை விவரம்</label>
+                                                <textarea class="form-control" id="description" rows="5" placeholder="உங்கள் குறையை விரிவாக விவரிக்கவும்"></textarea>
+                                            </div>
+                                            <div class="form-group mb-3">
+                                                <label for="location">இடம் (Google Maps Link)</label>
+                                                <input type="text" class="form-control" id="location" placeholder="குறை உள்ள இடத்தின் Google Maps Link">
+                                                <small class="text-muted">விரும்பினால், குறையின் இருப்பிடத்தை குறிக்க Google Maps Link ஐ உள்ளிடவும்</small>
+                                            </div>
                                         </div>
-                                        <div class="form-group mb-3">
-                                            <label for="description">குறை விவரம் *</label>
-                                            <textarea class="form-control" id="description" rows="5" required placeholder="உங்கள் குறையை விரிவாக விவரிக்கவும்"></textarea>
-                                        </div>
-                                        <div class="form-group mb-3">
-                                            <label for="location">இடம் (Google Maps Link)</label>
-                                            <input type="text" class="form-control" id="location" placeholder="குறை உள்ள இடத்தின் Google Maps Link">
-                                            <small class="text-muted">விரும்பினால், குறையின் இருப்பிடத்தை குறிக்க Google Maps Link ஐ உள்ளிடவும்</small>
+
+                                        <!-- Photo Upload -->
+                                        <div class="mb-4">
+                                            <h5 class="text-primary mb-3"><i class="fas fa-camera me-2"></i>புகைப்படம் பதிவேற்றம்</h5>
+                                            <div class="form-group mb-3">
+                                                <label for="photo">குறை புகைப்படம்</label>
+                                                <input type="file" class="form-control" id="photo" accept="image/*">
+                                                <small class="text-muted">விரும்பினால், குறையின் புகைப்படத்தை பதிவேற்றவும் (Max 5MB)</small>
+                                            </div>
                                         </div>
                                     </div>
-                                    
-                                    <!-- Photo Upload -->
-                                    <div class="mb-4">
-                                        <h5 class="text-primary mb-3"><i class="fas fa-camera me-2"></i>புகைப்படம் பதிவேற்றம்</h5>
-                                        <div class="form-group mb-3">
-                                            <label for="photo">குறை புகைப்படம்</label>
-                                            <input type="file" class="form-control" id="photo" accept="image/*">
-                                            <small class="text-muted">விரும்பினால், குறையின் புகைப்படத்தை பதிவேற்றவும் (Max 5MB)</small>
+
+                                    <!-- ============================================================
+                                         NEW - OPTION 2: Voice Recording + Location
+                                    ============================================================ -->
+                                    <div id="voiceSection" class="submission-section" style="display:none;">
+                                        <div class="mb-4">
+                                            <h5 class="text-primary mb-3"><i class="fas fa-microphone me-2"></i>குரல் பதிவு</h5>
+                                            <div class="recording-card" id="voiceRecordingCard">
+                                                <div class="recording-status" id="voiceStatus">பதிவு செய்யத் தயார்</div>
+                                                <div class="recording-timer" id="voiceTimer">00:00</div>
+                                                <div class="recording-controls">
+                                                    <button type="button" class="btn btn-danger recording-btn" id="startVoiceBtn">
+                                                        <i class="fas fa-microphone me-1"></i>பதிவு தொடங்கு
+                                                    </button>
+                                                    <button type="button" class="btn btn-secondary recording-btn" id="stopVoiceBtn" style="display:none;">
+                                                        <i class="fas fa-stop me-1"></i>பதிவு நிறுத்து
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-danger recording-btn" id="deleteVoiceBtn" style="display:none;">
+                                                        <i class="fas fa-trash me-1"></i>அழி
+                                                    </button>
+                                                </div>
+                                                <audio id="voicePlayback" controls style="display:none;"></audio>
+                                            </div>
                                         </div>
+                                        <div class="mb-4" id="voiceLocationWrapper"></div>
                                     </div>
-                                    
+
+                                    <!-- ============================================================
+                                         NEW - OPTION 3: Video Recording + Location
+                                    ============================================================ -->
+                                    <div id="videoSection" class="submission-section" style="display:none;">
+                                        <div class="mb-4">
+                                            <h5 class="text-primary mb-3"><i class="fas fa-video me-2"></i>வீடியோ பதிவு</h5>
+                                            <div class="recording-card" id="videoRecordingCard">
+                                                <video id="videoPreview" class="video-preview" autoplay muted playsinline></video>
+                                                <video id="videoPlayback" class="video-preview" controls style="display:none;"></video>
+                                                <div class="recording-status" id="videoStatus">கேமராவைத் தொடங்கவும்</div>
+                                                <div class="recording-timer" id="videoTimer">00:00</div>
+                                                <div class="recording-controls">
+                                                    <button type="button" class="btn btn-primary recording-btn" id="startCameraBtn">
+                                                        <i class="fas fa-camera me-1"></i>கேமரா தொடங்கு
+                                                    </button>
+                                                    <button type="button" class="btn btn-danger recording-btn" id="startVideoBtn" style="display:none;">
+                                                        <i class="fas fa-circle me-1"></i>பதிவு செய்
+                                                    </button>
+                                                    <button type="button" class="btn btn-secondary recording-btn" id="stopVideoBtn" style="display:none;">
+                                                        <i class="fas fa-stop me-1"></i>பதிவு நிறுத்து
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-danger recording-btn" id="deleteVideoBtn" style="display:none;">
+                                                        <i class="fas fa-trash me-1"></i>அழி
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-4" id="videoLocationWrapper"></div>
+                                    </div>
+
+                                    <!-- NEW: Reusable Location Card template (cloned into voice/video sections by JS) -->
+                                    <template id="locationCardTemplate">
+                                        <div class="location-card" id="locationCard">
+                                            <h6 class="text-primary mb-2"><i class="fas fa-location-dot me-2"></i>இருப்பிடம் (GPS)</h6>
+                                            <div class="location-status" id="locationStatus">இருப்பிடம் பெறப்படுகிறது...</div>
+                                            <div class="location-details" id="locationDetails" style="display:none;">
+                                                <div><strong>Latitude:</strong> <span id="latitudeValue">-</span></div>
+                                                <div><strong>Longitude:</strong> <span id="longitudeValue">-</span></div>
+                                                <div><a id="mapsLinkValue" href="#" target="_blank" rel="noopener">Google Maps இல் காண்க</a></div>
+                                            </div>
+                                            <button type="button" class="btn btn-sm btn-outline-primary retry-location-btn" id="retryLocationBtn">
+                                                <i class="fas fa-rotate me-1"></i>மீண்டும் முயற்சி
+                                            </button>
+                                        </div>
+                                    </template>
+
                                     <!-- OTP Verification -->
                                     <div class="mb-4">
                                         <h5 class="text-primary mb-3"><i class="fas fa-shield-alt me-2"></i>OTP சரிபார்ப்பு</h5>
                                         <div class="row">
                                             <div class="col-md-8">
                                                 <div class="form-group mb-3">
-                                                    <label for="otp">OTP *</label>
+                                                    <label for="otp">OTP</label>
                                                     <div class="input-group">
-                                                        <input type="text" class="form-control" id="otp" required placeholder="6 இலக்க OTP" maxlength="6">
+                                                        <input type="text" class="form-control" id="otp" placeholder="6 இலக்க OTP (விரும்பினால்)" maxlength="6">
                                                         <button class="btn btn-outline-primary" type="button" id="sendOtpBtn">
                                                             <i class="fas fa-paper-plane me-1"></i>OTP அனுப்பு
                                                         </button>
@@ -236,24 +354,28 @@
                                             </div>
                                         </div>
                                     </div>
-                                    
+
                                     <!-- Terms and Conditions -->
                                     <div class="mb-4">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" id="terms" required>
+                                            <input class="form-check-input" type="checkbox" id="terms">
                                             <label class="form-check-label" for="terms">
                                                 நான் இந்த மனுவில் வழங்கியுள்ள அனைத்து தகவல்களும் சரியானவை என்று உபுரிக்கிறேன். <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">விதிமுறைகள் மற்றும் நிபந்தனைகளை</a> ஏற்றுக்கொள்கிறேன்.
                                             </label>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- NEW: inline submission-error / success toast area -->
+                                    <div id="grievanceToast" class="grievance-toast" role="status" aria-live="polite"></div>
+
                                     <!-- Submit Button -->
                                     <div class="d-grid gap-2">
-                                        <button type="submit" class="btn btn-primary btn-lg">
+                                        <button type="submit" class="btn btn-primary btn-lg" id="grievanceSubmitBtn">
                                             <i class="fas fa-paper-plane me-2"></i>மனு சமர்ப்பிக்க
                                         </button>
                                     </div>
                                 </form>
+
                             </div>
                         </div>
                         
@@ -317,16 +439,20 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="assets/js/components-loader.js"></script>
     <script src="assets/js/main.js"></script>
-    
+    <script src="js/pocketbase.js"></script>
+    <script src="js/grievance.js"></script>
+
     <script>
-        // OTP Sending Functionality
-        document.getElementById('sendOtpBtn').addEventListener('click', function() {
+        // NEW: OTP Sending Functionality (kept inline, unrelated to submission-type refactor)
+        // MODIFIED: the old duplicate form-submit handler that lived here was removed.
+        // All submission logic (manu / voice / video) now lives in js/grievance.js
+        // so there is a single source of truth and no double-submit conflicts.
+        document.getElementById('sendOtpBtn')?.addEventListener('click', function() {
             const mobile = document.getElementById('mobile').value;
             if (mobile.length === 10) {
-                // Simulate OTP sending
                 this.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>அனுப்புகிறது...';
                 this.disabled = true;
-                
+
                 setTimeout(() => {
                     this.innerHTML = '<i class="fas fa-check me-1"></i>OTP அனுப்பப்பட்டது';
                     alert('OTP உங்கள் மொபைலுக்கு அனுப்பப்பட்டது. (Demo OTP: 123456)');
@@ -334,20 +460,6 @@
             } else {
                 alert('சரியான மொபைல் எண்ணை உள்ளிடவும்');
             }
-        });
-        
-        // Form Submission
-        document.getElementById('grievance-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Generate grievance number
-            const grievanceNumber = 'TVK' + new Date().getFullYear() + String(new Date().getMonth() + 1).padStart(2, '0') + Math.floor(1000 + Math.random() * 9000);
-            
-            // Show success modal
-            alert('உங்கள் மனு வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது!\n\nமனு எண்: ' + grievanceNumber + '\n\nஇந்த எண்ணைக் கொண்டு உங்கள் மனு நிலையை கண்காணிக்கலாம்.');
-            
-            // Redirect to status page
-            window.location.href = 'grievance-status.html?number=' + grievanceNumber;
         });
     </script>
 </body>

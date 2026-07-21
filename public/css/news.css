@@ -50,3 +50,197 @@
     color: var(--primary-dark);
     transform: translateX(5px);
 }
+
+/* ======================================================
+   NEW: Category filter buttons
+   (moved here from news.html's inline <style> block)
+====================================================== */
+.category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+.category-filter button {
+    padding: 8px 20px;
+    border: 1px solid var(--border-color-soft, #dee2e6);
+    background: var(--bg-primary, #fff);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-weight: 500;
+}
+.category-filter button:hover,
+.category-filter button.active {
+    background: var(--primary-color, #A4001D);
+    color: white;
+    border-color: var(--primary-color, #A4001D);
+}
+
+/* ======================================================
+   NEW: Recent News sidebar item
+   (moved here from news.html's inline <style> block)
+====================================================== */
+.recent-news-item {
+    margin-bottom: 1rem;
+}
+.recent-news-date {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 0.25rem;
+}
+.recent-news-item h6 {
+    margin-bottom: 0;
+}
+.recent-news-item h6 a {
+    text-decoration: none;
+    color: #333;
+}
+.recent-news-item h6 a:hover {
+    color: var(--primary-color, #A4001D);
+}
+
+/* ======================================================
+   NEW: News image / placeholder
+====================================================== */
+.news-card .news-image {
+    position: relative;
+    overflow: hidden;
+}
+.news-card .news-image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+.news-image-placeholder {
+    width: 100%;
+    height: 220px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    background: linear-gradient(135deg, #f0f0f0 0%, #e2e3e5 100%);
+    color: #adb5bd;
+}
+.news-image-placeholder i {
+    font-size: 2.4rem;
+}
+/* Shown via JS when the image 404s, or when no image field exists */
+.news-image.img-fallback img {
+    display: none;
+}
+.news-image.img-fallback .news-image-placeholder {
+    display: flex;
+}
+
+/* ======================================================
+   NEW: Description clamp on cards (full text shown in modal)
+====================================================== */
+.news-card .card-text,
+.news-card p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ======================================================
+   NEW: Empty / error state inside the news grid
+====================================================== */
+.news-empty-state,
+.news-error-state {
+    text-align: center;
+    padding: 64px 16px;
+    color: #777;
+}
+.news-empty-state i,
+.news-error-state i {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    display: block;
+    color: #ced4da;
+}
+.news-error-state i {
+    color: #dc3545;
+}
+.news-error-state .btn {
+    margin-top: 12px;
+}
+
+/* ======================================================
+   NEW: Read More modal
+====================================================== */
+.news-modal-image-wrapper {
+    width: 100%;
+    max-height: 360px;
+    border-radius: var(--border-radius, 10px);
+    overflow: hidden;
+    background: linear-gradient(135deg, #f0f0f0 0%, #e2e3e5 100%);
+}
+.news-modal-image {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+.news-modal-description {
+    color: var(--text-color-main, #333);
+    line-height: 1.8;
+    white-space: pre-line;
+}
+.news-modal-meta {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* ======================================================
+   NEW: Smooth fade-in for freshly rendered cards
+====================================================== */
+@keyframes newsFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+#news-grid > .col-md-6,
+#news-grid > .col-12 {
+    animation: newsFadeIn 0.35s ease;
+}
+
+/* ======================================================
+   NEW: Responsive polish
+====================================================== */
+@media (max-width: 576px) {
+    .news-card .news-image img,
+    .news-image-placeholder {
+        height: 180px;
+    }
+    .category-filter {
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+    }
+    .category-filter button {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+}
+
+/* ======================================================
+   NEW: Featured badge on news cards
+   (record.featured, confirmed present in the real PocketBase schema)
+====================================================== */
+.news-featured-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: linear-gradient(135deg, #ffb703 0%, #fb8500 100%);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}

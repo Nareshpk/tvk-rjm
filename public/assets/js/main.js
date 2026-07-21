@@ -8,13 +8,17 @@
 // dynamically-fetched top bar / navigation / footer) can init on DOMContentLoaded.
 document.addEventListener('DOMContentLoaded', () => {
     initLoader();
-    initCounterAnimation();
-    initAOS();
     initSmoothScroll();
     initGalleryFilter();
     initProjectFilter();
     initFormValidation();
     initGrievanceTracking();
+});
+
+// Initialize AOS and counter animation after all content is loaded
+window.addEventListener('load', () => {
+    initAOS();
+    initCounterAnimation();
 });
 
 // Everything below reads elements that live inside top-bar.html /
@@ -141,12 +145,25 @@ function initCounterAnimation() {
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.1 });
 
     counters.forEach(counter => {
-        observer.observe(counter);
+        // Check if element is already visible
+        const rect = counter.getBoundingClientRect();
+        const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+        
+        if (isVisible) {
+            // Start animation immediately if already visible
+            setTimeout(() => animateCounter(counter), 100);
+        } else {
+            // Otherwise observe for scroll into view
+            observer.observe(counter);
+        }
     });
 }
+
+// Make globally accessible for dynamic content loading
+window.initCounters = initCounterAnimation;
 
 /* ============================================================
    AOS Animation Initialization
@@ -161,6 +178,13 @@ function initAOS() {
         });
     }
 }
+
+// Re-initialize AOS for dynamic content
+window.refreshAOS = function() {
+    if (typeof AOS !== 'undefined') {
+        AOS.refresh();
+    }
+};
 
 /* ============================================================
    Theme Toggle (Dark Mode)

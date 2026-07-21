@@ -68,13 +68,18 @@
         <!-- Category Filter -->
         <section class="py-4">
             <div class="container">
+                <!-- MODIFIED: data-category values now match the exact Tamil
+                     strings stored in PocketBase's "category" field (confirmed
+                     from a live API response, e.g. "அறிவிப்பு"). If new
+                     categories are added in PocketBase later, add a matching
+                     button here with the same data-category value. -->
                 <div class="category-filter">
                     <button class="active" data-category="all">அனைத்தும்</button>
-                    <button data-category="announcement">அறிவிப்பு</button>
-                    <button data-category="development">வளர்ச்சி</button>
-                    <button data-category="event">நிகழ்வு</button>
-                    <button data-category="welfare">நலன்புரி</button>
-                    <button data-category="culture">பண்பாடு</button>
+                    <button data-category="அறிவிப்பு">அறிவிப்பு</button>
+                    <button data-category="வளர்ச்சி">வளர்ச்சி</button>
+                    <button data-category="நிகழ்வு">நிகழ்வு</button>
+                    <button data-category="நலன்புரி">நலன்புரி</button>
+                    <button data-category="பண்பாடு">பண்பாடு</button>
                 </div>
             </div>
         </section>
@@ -84,125 +89,18 @@
             <div class="container">
                 <div class="row g-4">
                     <div class="col-lg-8">
-                        <div class="row g-4">
-                            <div class="col-md-6">
-                                <div class="news-card" data-aos="fade-up" data-aos-delay="100" data-category="announcement">
-                                    <div class="news-image">
-                                        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400" alt="ஊராட்சி சபை கூட்டம்">
-                                        <div class="news-date">
-                                            <span class="day">15</span>
-                                            <span class="month">ஜன</span>
-                                        </div>
+                        <!-- MODIFIED: news cards are no longer hardcoded here -
+                             they're rendered into #news-grid by renderNews()
+                             in js/news.js after loadNews() fetches from
+                             PocketBase's "news" collection. -->
+                        <div class="row g-4" id="news-grid">
+                            <!-- NEW: initial loading state shown until loadNews() replaces it -->
+                            <div class="col-12 news-loading-state" id="news-loading-state">
+                                <div class="text-center py-5">
+                                    <div class="spinner-border text-primary" role="status" style="width:3rem;height:3rem;">
+                                        <span class="visually-hidden">Loading...</span>
                                     </div>
-                                    <div class="news-content">
-                                        <div class="news-category">அறிவிப்பு</div>
-                                        <h5>ஊராட்சி சபை சிறப்பு கூட்டம்</h5>
-                                        <p>இராஜேந்திரம் ஊராட்சி சபையின் சிறப்பு கூட்டம் வருகின்ற 25ம் தேதி நடைபெறும். வளர்ச்சி திட்டங்கள் பற்றிய விவாதம் நடைபெறும்.</p>
-                                        <div class="news-footer">
-                                            <span><i class="far fa-clock"></i> 2 நாட்களுக்கு முன்</span>
-                                            <a href="#" class="read-more">மேலும் <i class="fas fa-arrow-right"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="news-card" data-aos="fade-up" data-aos-delay="200" data-category="development">
-                                    <div class="news-image">
-                                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400" alt="புதிய சாலை பணி">
-                                        <div class="news-date">
-                                            <span class="day">12</span>
-                                            <span class="month">ஜன</span>
-                                        </div>
-                                    </div>
-                                    <div class="news-content">
-                                        <div class="news-category">வளர்ச்சி</div>
-                                        <h5>புதிய சாலை பணி தொடங்கியது</h5>
-                                        <p>ஊராட்சியின் 3ம் மற்றும் 7ம் வார்டுகளில் புதிய சாலை பணி தொடங்கப்பட்டுள்ளது. 25 லட்சம் ரூபாய் செலவில் இந்த பணி மேற்கொள்ளப்படும்.</p>
-                                        <div class="news-footer">
-                                            <span><i class="far fa-clock"></i> 5 நாட்களுக்கு முன்</span>
-                                            <a href="#" class="read-more">மேலும் <i class="fas fa-arrow-right"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="news-card" data-aos="fade-up" data-aos-delay="300" data-category="event">
-                                    <div class="news-image">
-                                        <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=400" alt="மரம் நடுதல் நிகழ்வு">
-                                        <div class="news-date">
-                                            <span class="day">10</span>
-                                            <span class="month">ஜன</span>
-                                        </div>
-                                    </div>
-                                    <div class="news-content">
-                                        <div class="news-category">நிகழ்வு</div>
-                                        <h5>மரம் நடுதல் நிகழ்வு</h5>
-                                        <p>TVK தொண்டர்கள் மற்றும் ஊராட்சி மக்கள் இணைந்து 500 மரக்கன்றுகள் நடும் நிகழ்வு நடைபெற்றது. சுற்றுச்சூழல் மேம்பாட்டிற்காக இந்த முயற்சி மேற்கொள்ளப்பட்டது.</p>
-                                        <div class="news-footer">
-                                            <span><i class="far fa-clock"></i> 1 வாரத்திற்கு முன்</span>
-                                            <a href="#" class="read-more">மேலும் <i class="fas fa-arrow-right"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="news-card" data-aos="fade-up" data-aos-delay="400" data-category="welfare">
-                                    <div class="news-image">
-                                        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=400" alt="மருத்துவ முகாம்">
-                                        <div class="news-date">
-                                            <span class="day">08</span>
-                                            <span class="month">ஜன</span>
-                                        </div>
-                                    </div>
-                                    <div class="news-content">
-                                        <div class="news-category">நலன்புரி</div>
-                                        <h5>இலவச மருத்துவ முகாம்</h5>
-                                        <p>ஊராட்சியில் இலவச மருத்துவ முகாம் நடத்தப்பட்டது. 200 பேர் பயனடைந்தனர். மருத்துவ பரிசோதனை மற்றும் இலவச மருந்துகள் வழங்கப்பட்டன.</p>
-                                        <div class="news-footer">
-                                            <span><i class="far fa-clock"></i> 1 வாரத்திற்கு முன்</span>
-                                            <a href="#" class="read-more">மேலும் <i class="fas fa-arrow-right"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="news-card" data-aos="fade-up" data-aos-delay="500" data-category="culture">
-                                    <div class="news-image">
-                                        <img src="https://imagesvs.oneindia.com/ta/img/2019/01/pongal-festival3-1547522662.jpg" alt="பொங்கல் விழா">
-                                        <div class="news-date">
-                                            <span class="day">05</span>
-                                            <span class="month">ஜன</span>
-                                        </div>
-                                    </div>
-                                    <div class="news-content">
-                                        <div class="news-category">பண்பாடு</div>
-                                        <h5>பொங்கல் விழா கொண்டாட்டம்</h5>
-                                        <p>பொங்கல் விழாவை முன்னிட்டு ஊராட்சியில் பல்வேறு போட்டிகள் நடத்தப்பட்டன. ஊராட்சி மக்கள் அனைவரும் கலந்து கொண்டாடினர்.</p>
-                                        <div class="news-footer">
-                                            <span><i class="far fa-clock"></i> 2 வாரங்களுக்கு முன்</span>
-                                            <a href="#" class="read-more">மேலும் <i class="fas fa-arrow-right"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="news-card" data-aos="fade-up" data-aos-delay="600" data-category="development">
-                                    <div class="news-image">
-                                        <img src="https://assets.odishabytes.com/wp-content/uploads/2021/02/water.jpg?w=400" alt="நீர் தொட்டி">
-                                        <div class="news-date">
-                                            <span class="day">02</span>
-                                            <span class="month">ஜன</span>
-                                        </div>
-                                    </div>
-                                    <div class="news-content">
-                                        <div class="news-category">வளர்ச்சி</div>
-                                        <h5>நீர் தொட்டி கட்டுமானம்</h5>
-                                        <p>5ம் வார்டில் புதிய நீர் தொட்டி கட்டுமானம் தொடங்கப்பட்டது. இது முடிவடைந்ததும் அந்த பகுதி மக்களுக்கு தொடர்ச்சியான குடிநீர் வழங்கப்படும்.</p>
-                                        <div class="news-footer">
-                                            <span><i class="far fa-clock"></i> 2 வாரங்களுக்கு முன்</span>
-                                            <a href="#" class="read-more">மேலும் <i class="fas fa-arrow-right"></i></a>
-                                        </div>
-                                    </div>
+                                    <p class="mt-3 text-muted">செய்திகள் ஏற்றப்படுகிறது...</p>
                                 </div>
                             </div>
                         </div>
@@ -231,9 +129,10 @@
                                 <h5 class="mb-0"><i class="fas fa-search me-2"></i>செய்தி தேடு</h5>
                             </div>
                             <div class="card-body">
+                                <!-- MODIFIED: wired to searchNews() in js/news.js -->
                                 <div class="input-group">
-                                    <input type="text" class="form-control" placeholder="செய்தி தேடு...">
-                                    <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+                                    <input type="text" class="form-control" id="news-search-input" placeholder="செய்தி தேடு...">
+                                    <button class="btn btn-primary" type="button" id="news-search-btn"><i class="fas fa-search"></i></button>
                                 </div>
                             </div>
                         </div>
@@ -310,6 +209,30 @@
             </div>
         </section>
     </main>
+
+    <!-- NEW: Read More modal - populated by openNewsModal() in js/news.js -->
+    <div class="modal fade" id="newsModal" tabindex="-1" aria-labelledby="newsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="newsModalLabel">செய்தி விவரம்</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="closeNewsModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="newsModalImageWrapper" class="news-modal-image-wrapper mb-3">
+                        <img id="newsModalImage" src="" alt="" class="news-modal-image">
+                    </div>
+                    <span id="newsModalCategory" class="news-category d-inline-block mb-2"></span>
+                    <h4 id="newsModalTitle" class="mb-3"></h4>
+                    <p id="newsModalDescription" class="news-modal-description"></p>
+                    <div class="news-modal-meta d-flex flex-wrap gap-3 mt-4 pt-3 border-top">
+                        <span id="newsModalDate"><i class="far fa-calendar me-1"></i></span>
+                        <span id="newsModalAuthor" style="display:none;"><i class="far fa-user me-1"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     
     <!-- Footer Component -->
     <div id="footer-placeholder"></div>
@@ -319,66 +242,15 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="assets/js/components-loader.js"></script>
     <script src="assets/js/main.js"></script>
+    <!-- NEW: PocketBase connection + news page logic -->
+    <script src="js/pocketbase.js"></script>
+    <script src="js/news.js"></script>
     
-    <style>
-        .category-filter {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-        }
-        .category-filter button {
-            padding: 8px 20px;
-            border: 1px solid #dee2e6;
-            background: white;
-            border-radius: 20px;
-            transition: all 0.3s;
-        }
-        .category-filter button:hover,
-        .category-filter button.active {
-            background: #A4001D;
-            color: white;
-            border-color: #A4001D;
-        }
-        .recent-news-item {
-            margin-bottom: 1rem;
-        }
-        .recent-news-date {
-            font-size: 0.8rem;
-            color: #6c757d;
-            margin-bottom: 0.25rem;
-        }
-        .recent-news-item h6 {
-            margin-bottom: 0;
-        }
-        .recent-news-item h6 a {
-            text-decoration: none;
-            color: #333;
-        }
-        .recent-news-item h6 a:hover {
-            color: #A4001D;
-        }
-    </style>
-    
-    <script>
-        // Category Filter
-        document.querySelectorAll('.category-filter button').forEach(button => {
-            button.addEventListener('click', function() {
-                document.querySelectorAll('.category-filter button').forEach(btn => btn.classList.remove('active'));
-                this.classList.add('active');
-                
-                const category = this.getAttribute('data-category');
-                const newsCards = document.querySelectorAll('.news-card');
-                
-                newsCards.forEach(card => {
-                    if (category === 'all' || card.getAttribute('data-category') === category) {
-                        card.style.display = 'block';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-        });
-    </script>
+    <!-- MODIFIED: the .category-filter / .recent-news-item styles that used to
+         live in an inline <style> block here have been moved into news.css.
+         The category-filter click handler that used to live in an inline
+         <script> block here has been moved into js/news.js (filterNews()),
+         since it now needs to operate on PocketBase-loaded cards instead
+         of the old hardcoded ones. -->
 </body>
 </html>
