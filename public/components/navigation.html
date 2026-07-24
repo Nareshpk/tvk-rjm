@@ -5,11 +5,19 @@
             <i class="fas fa-landmark"></i>
             <span>TVK இராஜேந்திரம்</span>
         </a>
-        
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="fas fa-bars"></i>
-        </button>
-        
+
+        <div class="d-flex align-items-center order-lg-2">
+        <button class="notif-bell-btn" id="topBarNotifBell">
+    <i class="fas fa-bell"></i>
+    <span class="tvk-notif-badge d-none" id="tvkNotifBadge">0</span>
+</button>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
         <div class="collapse navbar-collapse" id="navbarMain">
             <ul class="navbar-nav mx-auto">
                 <li class="nav-item">
@@ -19,32 +27,53 @@
                     <a class="nav-link" href="about.html" data-page="about">எங்களை பற்றி</a>
                 </li>
                 <li class="nav-item mega-menu dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                        data-bs-toggle="dropdown" data-bs-display="static" aria-haspopup="true" aria-expanded="false">
                         வளர்ச்சி திட்டங்கள்
                     </a>
                     <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                         <div class="mega-menu-content">
                             <div>
-                                <h6>திட்ட வகைகள்</h6>
-                                <a href="development-projects.html">அனைத்து திட்டங்களும்</a>
-                                <a href="development-projects.html?category=road">சாலை வளர்ச்சி</a>
-                                <a href="development-projects.html?category=water">நீர் வழங்கல்</a>
-                                <a href="development-projects.html?category=building">கட்டிட வளர்ச்சி</a>
+                                <h6><i class="fas fa-diagram-project" aria-hidden="true"></i>திட்ட வகைகள்</h6>
+                                <a class="dropdown-item" href="development-projects.html"><i class="fas fa-list-ul" aria-hidden="true"></i>அனைத்து திட்டங்களும்</a>
+                                <a class="dropdown-item" href="development-projects.html?category=road"><i class="fas fa-road" aria-hidden="true"></i>சாலை வளர்ச்சி</a>
+                                <a class="dropdown-item" href="development-projects.html?category=water"><i class="fas fa-droplet" aria-hidden="true"></i>நீர் வழங்கல்</a>
+                                <a class="dropdown-item" href="development-projects.html?category=building"><i class="fas fa-building" aria-hidden="true"></i>கட்டிட வளர்ச்சி</a>
                             </div>
                             <div>
-                                <h6>சுகாதாரம்</h6>
-                                <a href="development-projects.html?category=health">சுகாதார வசதிகள்</a>
-                                <a href="development-projects.html?category=agriculture">விவசாய வளர்ச்சி</a>
-                                <a href="development-projects.html?category=women">மகளிர் நலன்</a>
+                                <h6><i class="fas fa-heart-pulse" aria-hidden="true"></i>சுகாதாரம்</h6>
+                                <a class="dropdown-item" href="development-projects.html?category=health"><i class="fas fa-hospital" aria-hidden="true"></i>சுகாதார வசதிகள்</a>
+                                <a class="dropdown-item" href="development-projects.html?category=agriculture"><i class="fas fa-seedling" aria-hidden="true"></i>விவசாய வளர்ச்சி</a>
+                                <a class="dropdown-item" href="development-projects.html?category=women"><i class="fas fa-venus" aria-hidden="true"></i>மகளிர் நலன்</a>
                             </div>
                             <div>
-                                <h6>சுற்றுச்சூழல்</h6>
-                                <a href="development-projects.html?category=environment">மரம் நடுதல்</a>
-                                <a href="development-projects.html?category=solar">சோலார் ஆற்றல்</a>
-                                <a href="development-projects.html?category=waste">கழிவு மேலாண்மை</a>
+                                <h6><i class="fas fa-leaf" aria-hidden="true"></i>சுற்றுச்சூழல்</h6>
+                                <a class="dropdown-item" href="development-projects.html?category=environment"><i class="fas fa-tree" aria-hidden="true"></i>மரம் நடுதல்</a>
+                                <a class="dropdown-item" href="development-projects.html?category=solar"><i class="fas fa-solar-panel" aria-hidden="true"></i>சோலார் ஆற்றல்</a>
+                                <a class="dropdown-item" href="development-projects.html?category=waste"><i class="fas fa-recycle" aria-hidden="true"></i>கழிவு மேலாண்மை</a>
                             </div>
                         </div>
                     </div>
+                </li>
+                <li class="nav-item dropdown services-dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="servicesDropdownToggle" role="button"
+                        data-bs-toggle="dropdown" data-bs-display="static" aria-haspopup="true" aria-expanded="false">
+                        சேவைகள்
+                    </a>
+                    <ul class="dropdown-menu services-menu" aria-labelledby="servicesDropdownToggle">
+                        <li><a class="dropdown-item" href="employment.html"><span class="service-emoji" aria-hidden="true">💼</span>வேலைவாய்ப்பு பதிவு</a></li>
+                        <li><a class="dropdown-item" href="women.html"><span class="service-emoji" aria-hidden="true">👩</span>மகளிர் நல பதிவு</a></li>
+                        <li><a class="dropdown-item" href="old-age.html"><span class="service-emoji" aria-hidden="true">👴</span>முதியோர் (OAP) பதிவு</a></li>
+                        <li><a class="dropdown-item" href="students.html"><span class="service-emoji" aria-hidden="true">🎓</span>மாணவர் பதிவு</a></li>
+                        <li><a class="dropdown-item" href="farmers.html"><span class="service-emoji" aria-hidden="true">🌾</span>விவசாயிகள் பதிவு</a></li>
+                        <li><a class="dropdown-item" href="disabled.html"><span class="service-emoji" aria-hidden="true">♿</span>மாற்றுத்திறனாளிகள் பதிவு</a></li>
+                        <li><a class="dropdown-item" href="widow.html"><span class="service-emoji" aria-hidden="true">👩‍👧</span>விதவை நல பதிவு</a></li>
+                        <li><a class="dropdown-item" href="housing.html"><span class="service-emoji" aria-hidden="true">🏠</span>வீட்டு வசதி பதிவு</a></li>
+                        <li><a class="dropdown-item" href="medical.html"><span class="service-emoji" aria-hidden="true">🏥</span>மருத்துவ உதவி பதிவு</a></li>
+                        <li><a class="dropdown-item" href="skill-training.html"><span class="service-emoji" aria-hidden="true">📚</span>திறன் மேம்பாட்டு பதிவு</a></li>
+                        <li><a class="dropdown-item" href="self-employment.html"><span class="service-emoji" aria-hidden="true">💰</span>சுயதொழில் பதிவு</a></li>
+                        <li><a class="dropdown-item" href="volunteer.html"><span class="service-emoji" aria-hidden="true">🤝</span>தன்னார்வலர் பதிவு</a></li>
+                    </ul>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="grievance.html" data-page="grievance">குறைகள் பதிவு</a>

@@ -35,16 +35,28 @@ const NewsState = {
 function showLoading() {
     const grid = document.getElementById('news-grid');
     if (!grid) return;
-    grid.innerHTML = `
-        <div class="col-12 news-loading-state">
-            <div class="text-center py-5">
-                <div class="spinner-border text-primary" role="status" style="width:3rem;height:3rem;">
-                    <span class="visually-hidden">Loading...</span>
+
+    // MODIFIED: skeleton shimmer cards instead of a bare spinner - column
+    // classes match the real cards rendered by renderNews() below.
+    const skeletonCard = `
+        <div class="col-12 col-sm-6 col-xl-4">
+            <div class="news-skeleton-card">
+                <div class="news-skeleton-img skeleton-shimmer"></div>
+                <div class="news-skeleton-body">
+                    <span class="news-skeleton-line skeleton-shimmer news-skeleton-badge"></span>
+                    <span class="news-skeleton-line skeleton-shimmer" style="width:90%;height:1.1rem;"></span>
+                    <span class="news-skeleton-line skeleton-shimmer" style="width:65%;height:1.1rem;"></span>
+                    <span class="news-skeleton-line skeleton-shimmer" style="width:100%;"></span>
+                    <span class="news-skeleton-line skeleton-shimmer" style="width:85%;"></span>
+                    <span class="news-skeleton-line skeleton-shimmer" style="width:40%;margin-top:.5rem;"></span>
                 </div>
-                <p class="mt-3 text-muted">செய்திகள் ஏற்றப்படுகிறது...</p>
             </div>
         </div>
     `;
+
+    grid.innerHTML = `
+        <div class="visually-hidden news-loading-state" role="status" aria-live="polite">செய்திகள் ஏற்றப்படுகிறது...</div>
+    ` + skeletonCard.repeat(6);
 }
 
 function hideLoading() {
@@ -136,15 +148,20 @@ function renderNews(newsArray) {
 
     if (!newsArray || newsArray.length === 0) {
         grid.innerHTML = `
-            <div class="col-12 news-empty-state">
-                <i class="fas fa-newspaper"></i>
-                <p class="mb-0">No News Available</p>
+            <div class="col-12 news-empty-state" data-aos="zoom-in">
+                <div class="news-empty-illustration"><i class="fas fa-newspaper"></i></div>
+                <h5 class="mb-2">No News Available</h5>
+                <p class="mb-0">தற்போது இந்த வகையில் செய்திகள் இல்லை. வேறு வகையைத் தேர்ந்தெடுக்கவும்.</p>
             </div>
         `;
+        if (typeof AOS !== 'undefined') AOS.refresh();
         return;
     }
 
-    grid.innerHTML = newsArray.map(record => {
+    // MODIFIED: col-12/col-sm-6/col-xl-4 (nested inside the col-lg-8 main
+    // column) gives 1 card on mobile, 2 on tablet, 3 on desktop - was col-md-6
+    // (fixed 2-up) before. data-aos-delay staggers the reveal animation.
+    grid.innerHTML = newsArray.map((record, index) => {
         const imageUrl = getNewsImageUrl(record);
         const categoryLabel = record.category || '—';
         const dateLabel = formatNewsDate(record);
@@ -153,18 +170,22 @@ function renderNews(newsArray) {
         const month = dateSource
             ? new Date(dateSource).toLocaleDateString('ta-IN', { month: 'short' })
             : '';
+        // NEW: optional view-count field - not confirmed present in the
+        // PocketBase schema, so this renders only if the record has it.
+        const viewCount = record.view_count ?? record.views;
 
         return `
-            <div class="col-md-6">
-                <div class="news-card" data-aos="fade-up" data-category="${escapeHtml(record.category || '')}">
+            <div class="col-12 col-sm-6 col-xl-4">
+                <article class="news-card" data-aos="fade-up" data-aos-delay="${(index % 6) * 90}" data-category="${escapeHtml(record.category || '')}">
                     <div class="news-image ${imageUrl ? '' : 'img-fallback'}">
                         ${imageUrl ? `
-                        <img src="${imageUrl}" alt="${escapeHtml(record.title || '')}"
+                        <img src="${imageUrl}" alt="${escapeHtml(record.title || '')}" loading="lazy" decoding="async"
                              onerror="this.closest('.news-image').classList.add('img-fallback')">
                         ` : ''}
                         <div class="news-image-placeholder">
                             <i class="fas fa-newspaper"></i>
                         </div>
+                        <div class="news-image-overlay"></div>
                         ${day ? `
                         <div class="news-date">
                             <span class="day">${day}</span>
@@ -176,17 +197,29 @@ function renderNews(newsArray) {
                         <div class="news-category">${escapeHtml(categoryLabel)}</div>
                         <h5>${escapeHtml(record.title || '')}</h5>
                         <p>${escapeHtml(truncateText(record.summary || '', 140))}</p>
-                        <div class="news-footer">
+                        <div class="news-meta-row">
                             <span><i class="far fa-clock"></i> ${dateLabel}${record.reading_time ? ` · ${record.reading_time} நிமிடம்` : ''}</span>
-                            <a href="#" class="read-more" onclick="event.preventDefault(); openNewsModal('${record.id}')">
+                            ${record.author ? `<span><i class="far fa-user"></i> ${escapeHtml(record.author)}</span>` : ''}
+                            ${viewCount ? `<span><i class="far fa-eye"></i> ${escapeHtml(String(viewCount))}</span>` : ''}
+                        </div>
+                        <div class="news-footer">
+                            <a href="#" class="read-more" onclick="event.preventDefault(); openNewsModal('${record.id}')" aria-label="${escapeHtml(record.title || '')} - மேலும் படிக்க">
                                 மேலும் <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
                     </div>
-                </div>
+                </article>
             </div>
         `;
     }).join('');
+
+    // NEW: cards are injected after AOS's initial scan, so they need an
+    // explicit refresh to pick up their data-aos attributes (the home page
+    // preview in NewsHomeAPI.renderNews() already does this - the main
+    // grid never did, so cards previously rendered without animating).
+    if (typeof AOS !== 'undefined') {
+        AOS.refresh();
+    }
 }
 
 /* ======================================================
@@ -321,6 +354,158 @@ function renderRecentNewsSidebar(newsArray) {
 }
 
 /* ======================================================
+   NEW: updateNewsHeroStats(newsArray, totalCount)
+   Fills the hero's "total news" / "latest update" stats.
+   Reflects the whole fetched dataset, not the active filter,
+   so it's called once from loadNews() rather than applyFilters().
+====================================================== */
+function updateNewsHeroStats(newsArray, totalCount) {
+    const countEl = document.getElementById('news-total-count');
+    const updateEl = document.getElementById('news-latest-update');
+    if (countEl) countEl.textContent = totalCount != null ? totalCount : newsArray.length;
+    if (updateEl) updateEl.textContent = newsArray.length ? formatNewsDate(newsArray[0]) : '—';
+}
+
+/* ======================================================
+   NEW: renderPopularNewsSidebar(newsArray)
+   "Popular" = records marked featured in PocketBase; falls back
+   to the next batch of recent records when nothing is featured
+   (there's no view-count field to rank by).
+====================================================== */
+function renderPopularNewsSidebar(newsArray) {
+    const container = document.getElementById('news-popular-list');
+    if (!container) return;
+
+    let popular = newsArray.filter(isFeatured).slice(0, 5);
+    if (popular.length === 0) popular = newsArray.slice(0, 5);
+
+    if (popular.length === 0) {
+        container.innerHTML = `<p class="text-muted small mb-0">தற்போது இல்லை.</p>`;
+        return;
+    }
+
+    container.innerHTML = popular.map((record, index) => `
+        <a href="#" class="news-popular-item" onclick="event.preventDefault(); openNewsModal('${record.id}')">
+            <span class="news-popular-rank">${index + 1}</span>
+            <span class="news-popular-info">
+                <span class="news-popular-title">${escapeHtml(record.title || '')}</span>
+                <span class="news-popular-date">${formatNewsDate(record)}</span>
+            </span>
+        </a>
+    `).join('');
+}
+
+/* ======================================================
+   NEW: renderCategoryCounts(newsArray)
+   Reads the category list straight off the existing
+   .category-filter buttons (single source of truth) so the
+   sidebar counts never drift out of sync with the filter itself.
+====================================================== */
+function renderCategoryCounts(newsArray) {
+    const container = document.getElementById('news-category-list');
+    if (!container) return;
+
+    const buttons = Array.from(document.querySelectorAll('.category-filter button[data-category]'))
+        .filter(btn => btn.getAttribute('data-category') !== 'all');
+    const badgeClasses = ['bg-primary', 'bg-success', 'bg-warning', 'bg-info', 'bg-danger'];
+
+    container.innerHTML = buttons.map((btn, index) => {
+        const category = btn.getAttribute('data-category');
+        const count = newsArray.filter(record => record.category === category).length;
+        return `
+            <li>
+                <a href="#" class="d-flex justify-content-between align-items-center" data-category="${escapeHtml(category)}">
+                    <span>${escapeHtml(category)}</span>
+                    <span class="badge ${badgeClasses[index % badgeClasses.length]} rounded-pill">${count}</span>
+                </a>
+            </li>
+        `;
+    }).join('');
+
+    // Wired to the same filterNews()/setActiveCategory() path as the hero chips.
+    container.querySelectorAll('a[data-category]').forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            setActiveCategory(this.getAttribute('data-category'));
+            document.getElementById('news-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+}
+
+/* ======================================================
+   NEW: renderArchiveSidebar(newsArray)
+   Groups the fetched news by publish month (real counts -
+   replaces the old hardcoded fake archive numbers). Informational
+   only, not wired to any filter since month-based filtering
+   doesn't exist elsewhere in the app.
+====================================================== */
+function renderArchiveSidebar(newsArray) {
+    const container = document.getElementById('news-archive-list');
+    if (!container) return;
+
+    const groups = [];
+    const seen = new Map();
+
+    newsArray.forEach(record => {
+        const raw = record.publish_date || record.created;
+        if (!raw) return;
+        const date = new Date(raw);
+        const key = `${date.getFullYear()}-${date.getMonth()}`;
+        if (!seen.has(key)) {
+            const entry = { label: date.toLocaleDateString('ta-IN', { month: 'long', year: 'numeric' }), count: 0 };
+            seen.set(key, entry);
+            groups.push(entry);
+        }
+        seen.get(key).count++;
+    });
+
+    if (groups.length === 0) {
+        container.innerHTML = `<li><span class="text-muted">தற்போது இல்லை.</span></li>`;
+        return;
+    }
+
+    container.innerHTML = groups.slice(0, 6).map(entry => `
+        <li><span>${escapeHtml(entry.label)} (${entry.count})</span></li>
+    `).join('');
+}
+
+/* ======================================================
+   MODIFIED: setActiveCategory(category)
+   Shared by the hero's .category-filter buttons and the new
+   sidebar category list, both funneling into the existing
+   filterNews() so there's a single place that owns "active
+   category" state.
+====================================================== */
+function setActiveCategory(category) {
+    document.querySelectorAll('.category-filter button').forEach(btn => {
+        const isActive = btn.getAttribute('data-category') === category;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+    });
+    filterNews(category);
+}
+
+/* ======================================================
+   NEW: attachRippleEffect(selector)
+   Purely visual click-position ripple for premium buttons -
+   does not intercept or alter existing click handling.
+====================================================== */
+function attachRippleEffect(selector) {
+    document.querySelectorAll(selector).forEach(el => {
+        el.classList.add('has-ripple');
+        el.addEventListener('click', function (e) {
+            const rect = this.getBoundingClientRect();
+            const ripple = document.createElement('span');
+            ripple.className = 'ripple-effect';
+            ripple.style.left = `${e.clientX - rect.left}px`;
+            ripple.style.top = `${e.clientY - rect.top}px`;
+            this.appendChild(ripple);
+            ripple.addEventListener('animationend', () => ripple.remove());
+        });
+    });
+}
+
+/* ======================================================
    loadNews()
    Fetches all news from PocketBase's "news" collection, sorted
    newest-first, via the site's existing `PocketBase` wrapper
@@ -352,7 +537,11 @@ async function loadNews() {
 
         NewsState.allNews = (result && result.items) ? result.items : [];
 
+        updateNewsHeroStats(NewsState.allNews, result && result.totalItems);
         renderRecentNewsSidebar(NewsState.allNews);
+        renderPopularNewsSidebar(NewsState.allNews);
+        renderCategoryCounts(NewsState.allNews);
+        renderArchiveSidebar(NewsState.allNews);
         applyFilters();
     } catch (error) {
         hideLoading();
@@ -371,16 +560,16 @@ async function loadNews() {
 ====================================================== */
 function initNewsPage() {
     // Category filter buttons (existing markup in news.html, unchanged -
-    // just rewired to operate on PocketBase-loaded data via filterNews())
+    // just rewired through setActiveCategory(), which still calls the same
+    // filterNews()). aria-pressed kept in sync for screen readers.
     document.querySelectorAll('.category-filter button').forEach(button => {
+        button.setAttribute('aria-pressed', button.classList.contains('active') ? 'true' : 'false');
         button.addEventListener('click', function () {
-            document.querySelectorAll('.category-filter button').forEach(btn => btn.classList.remove('active'));
-            this.classList.add('active');
-            filterNews(this.getAttribute('data-category'));
+            setActiveCategory(this.getAttribute('data-category'));
         });
     });
 
-    // Sidebar search box (existing markup in news.html, now with IDs)
+    // Search box (existing markup in news.html, now with IDs)
     const searchInput = document.getElementById('news-search-input');
     const searchBtn = document.getElementById('news-search-btn');
 
@@ -400,6 +589,9 @@ function initNewsPage() {
             searchNews(searchInput ? searchInput.value : '');
         });
     }
+
+    // NEW: purely cosmetic ripple feedback on the premium buttons
+    attachRippleEffect('.category-filter button, .btn-hero-search, .news-pagination .page-link');
 
     loadNews();
 }
@@ -518,3 +710,4 @@ document.addEventListener('DOMContentLoaded', function () {
         initNewsPage();
     }
 });
+

@@ -4,76 +4,84 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    
+
     <!-- SEO Meta Tags -->
     <title>செய்திகள் | தமிழக வெற்றிக் கழகம் | இராஜேந்திரம் ஊராட்சி</title>
     <meta name="description" content="இராஜேந்திரம் ஊராட்சியின் சமீபத்திய செய்திகள், அறிவிப்புகள் மற்றும் நிகழ்வுகள்.">
     <meta name="keywords" content="செய்திகள், அறிவிப்புகள், நிகழ்வுகள், TVK, இராஜேந்திரம் ஊராட்சி">
     <meta name="author" content="TVK IT Wing">
     <meta name="robots" content="index, follow">
-    
+
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="செய்திகள் | TVK இராஜேந்திரம்">
     <meta property="og:description" content="இராஜேந்திரம் ஊராட்சியின் சமீபத்திய செய்திகள்">
     <meta property="og:type" content="website">
-    
+
     <!-- Theme Color -->
     <meta name="theme-color" content="#A4001D">
-    
+
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- Bootstrap 5.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-    
+
     <!-- AOS Animation -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
+    <!-- News page CSS (premium redesign - was created but never linked before) -->
+    <link rel="stylesheet" href="css/news.css">
 </head>
 <body>
     <!-- Skip Link -->
     <a href="#main-content" class="skip-link">முதன்மை உள்ளடக்கத்திற்குச் செல்</a>
-    
+
     <!-- Page Loader -->
     <div class="loader">
         <div class="loader-spinner"></div>
     </div>
-    
+
     <!-- Top Bar Component -->
     <div id="top-bar-placeholder"></div>
-    
+
     <!-- Navigation Component -->
     <div id="navigation-placeholder"></div>
-    
+
     <main id="main-content">
-        <!-- Page Header -->
-        <section class="page-header">
-            <div class="container">
-                <nav aria-label="breadcrumb">
+        <!-- Hero Banner (reuses the site-wide .page-header gradient/pattern, .news-hero layers the premium content on top) -->
+        <section class="page-header news-hero">
+            <div class="container position-relative">
+                <nav aria-label="breadcrumb" data-aos="fade-down">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="index.html">முகப்பு</a></li>
                         <li class="breadcrumb-item active" aria-current="page">செய்திகள்</li>
                     </ol>
                 </nav>
-                <h1>செய்திகள் & அறிவிப்புகள்</h1>
-                <p>இராஜேந்திரம் ஊராட்சியின் சமீபத்திய செய்திகள் மற்றும் அறிவிப்புகள்</p>
-            </div>
-        </section>
-        
-        <!-- Category Filter -->
-        <section class="py-4">
-            <div class="container">
-                <!-- MODIFIED: data-category values now match the exact Tamil
-                     strings stored in PocketBase's "category" field (confirmed
-                     from a live API response, e.g. "அறிவிப்பு"). If new
-                     categories are added in PocketBase later, add a matching
-                     button here with the same data-category value. -->
-                <div class="category-filter">
+
+                <div class="news-hero-content" data-aos="fade-up">
+                    <span class="news-hero-eyebrow"><i class="fas fa-newspaper me-2"></i>செய்தி மையம்</span>
+                    <h1>செய்திகள் & அறிவிப்புகள்</h1>
+                    <p class="news-hero-subtitle">இராஜேந்திரம் ஊராட்சியின் சமீபத்திய செய்திகள் மற்றும் அறிவிப்புகள்</p>
+                </div>
+
+                <!-- Search box: kept the same #news-search-input / #news-search-btn IDs so js/news.js's existing listeners work unchanged -->
+                <div class="news-hero-search" data-aos="fade-up" data-aos-delay="100">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                        <input type="text" class="form-control" id="news-search-input" placeholder="செய்தி தேடு..." aria-label="செய்தி தேடு">
+                        <button class="btn btn-hero-search" type="button" id="news-search-btn" aria-label="தேடு">
+                            <i class="fas fa-search"></i><span class="d-none d-sm-inline ms-1">தேடு</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category filter: same markup/data-category values as before - js/news.js's filterNews() logic is untouched -->
+                <div class="category-filter news-hero-filter" data-aos="fade-up" data-aos-delay="150" role="group" aria-label="செய்தி வகைகள்">
                     <button class="active" data-category="all">அனைத்தும்</button>
                     <button data-category="அறிவிப்பு">அறிவிப்பு</button>
                     <button data-category="வளர்ச்சி">வளர்ச்சி</button>
@@ -81,20 +89,30 @@
                     <button data-category="நலன்புரி">நலன்புரி</button>
                     <button data-category="பண்பாடு">பண்பாடு</button>
                 </div>
+
+                <!-- Stats: populated by updateNewsHeroStats() in js/news.js after loadNews() -->
+                <div class="news-hero-stats" data-aos="fade-up" data-aos-delay="200">
+                    <div class="news-hero-stat">
+                        <span class="news-hero-stat-value" id="news-total-count">…</span>
+                        <span class="news-hero-stat-label">செய்திகள்</span>
+                    </div>
+                    <div class="news-hero-stat-divider"></div>
+                    <div class="news-hero-stat">
+                        <span class="news-hero-stat-value" id="news-latest-update">…</span>
+                        <span class="news-hero-stat-label">சமீபத்திய புதுப்பிப்பு</span>
+                    </div>
+                </div>
             </div>
         </section>
-        
+
         <!-- News Grid -->
-        <section class="py-5">
+        <section class="news-grid-section py-5">
             <div class="container">
-                <div class="row g-4">
+                <div class="row g-4 g-lg-5">
                     <div class="col-lg-8">
-                        <!-- MODIFIED: news cards are no longer hardcoded here -
-                             they're rendered into #news-grid by renderNews()
-                             in js/news.js after loadNews() fetches from
-                             PocketBase's "news" collection. -->
+                        <!-- News cards are rendered into #news-grid by renderNews() in js/news.js after loadNews() fetches from PocketBase's "news" collection -->
                         <div class="row g-4" id="news-grid">
-                            <!-- NEW: initial loading state shown until loadNews() replaces it -->
+                            <!-- Initial loading state shown until loadNews() replaces it -->
                             <div class="col-12 news-loading-state" id="news-loading-state">
                                 <div class="text-center py-5">
                                     <div class="spinner-border text-primary" role="status" style="width:3rem;height:3rem;">
@@ -104,10 +122,10 @@
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- Pagination -->
+
+                        <!-- Pagination (decorative - no server-side pagination is wired up; kept as-is, restyled) -->
                         <nav aria-label="Page navigation" class="mt-5">
-                            <ul class="pagination justify-content-center">
+                            <ul class="pagination justify-content-center news-pagination">
                                 <li class="page-item disabled">
                                     <a class="page-link" href="#" tabindex="-1">முந்தைய</a>
                                 </li>
@@ -120,100 +138,84 @@
                             </ul>
                         </nav>
                     </div>
-                    
+
                     <!-- Sidebar -->
-                    <div class="col-lg-4">
-                        <!-- Search -->
-                        <div class="card mb-4" data-aos="fade-left">
-                            <div class="card-header">
-                                <h5 class="mb-0"><i class="fas fa-search me-2"></i>செய்தி தேடு</h5>
-                            </div>
-                            <div class="card-body">
-                                <!-- MODIFIED: wired to searchNews() in js/news.js -->
-                                <div class="input-group">
-                                    <input type="text" class="form-control" id="news-search-input" placeholder="செய்தி தேடு...">
-                                    <button class="btn btn-primary" type="button" id="news-search-btn"><i class="fas fa-search"></i></button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Recent News -->
-                        <div class="card mb-4" data-aos="fade-left" data-aos-delay="100">
+                    <aside class="col-lg-4">
+                        <!-- Latest News: kept the original .recent-news-item placeholder markup so renderRecentNewsSidebar()'s
+                             `document.querySelector('.recent-news-item')` lookup in js/news.js still finds its container on first run -->
+                        <div class="card news-sidebar-card mb-4" data-aos="fade-left" data-aos-delay="100">
                             <div class="card-header">
                                 <h5 class="mb-0"><i class="fas fa-clock me-2"></i>சமீபத்திய செய்திகள்</h5>
                             </div>
                             <div class="card-body">
                                 <div class="recent-news-item">
-                                    <div class="recent-news-date">15 ஜன் 2024</div>
-                                    <h6><a href="#">ஊராட்சி சபை சிறப்பு கூட்டம்</a></h6>
-                                </div>
-                                <hr>
-                                <div class="recent-news-item">
-                                    <div class="recent-news-date">12 ஜன் 2024</div>
-                                    <h6><a href="#">புதிய சாலை பணி தொடங்கியது</a></h6>
-                                </div>
-                                <hr>
-                                <div class="recent-news-item">
-                                    <div class="recent-news-date">10 ஜன் 2024</div>
-                                    <h6><a href="#">மரம் நடுதல் நிகழ்வு</a></h6>
+                                    <div class="recent-news-date">—</div>
+                                    <h6><a href="#">ஏற்றப்படுகிறது...</a></h6>
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- Categories -->
-                        <div class="card mb-4" data-aos="fade-left" data-aos-delay="200">
+
+                        <!-- Popular News: populated by renderPopularNewsSidebar() in js/news.js -->
+                        <div class="card news-sidebar-card mb-4" data-aos="fade-left" data-aos-delay="150">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-fire me-2"></i>பிரபலமான செய்திகள்</h5>
+                            </div>
+                            <div class="card-body" id="news-popular-list">
+                                <p class="text-muted small mb-0">ஏற்றப்படுகிறது...</p>
+                            </div>
+                        </div>
+
+                        <!-- Categories: counts populated dynamically by renderCategoryCounts() in js/news.js -->
+                        <div class="card news-sidebar-card mb-4" data-aos="fade-left" data-aos-delay="200">
                             <div class="card-header">
                                 <h5 class="mb-0"><i class="fas fa-folder me-2"></i>வகைகள்</h5>
                             </div>
                             <div class="card-body">
-                                <ul class="list-unstyled mb-0">
-                                    <li><a href="#" class="d-flex justify-content-between"><span>அறிவிப்பு</span><span class="badge bg-primary">12</span></a></li>
-                                    <li><a href="#" class="d-flex justify-content-between"><span>வளர்ச்சி</span><span class="badge bg-success">8</span></a></li>
-                                    <li><a href="#" class="d-flex justify-content-between"><span>நிகழ்வு</span><span class="badge bg-warning">6</span></a></li>
-                                    <li><a href="#" class="d-flex justify-content-between"><span>நலன்புரி</span><span class="badge bg-info">5</span></a></li>
-                                    <li><a href="#" class="d-flex justify-content-between"><span>பண்பாடு</span><span class="badge bg-danger">4</span></a></li>
+                                <ul class="list-unstyled mb-0 news-category-list" id="news-category-list">
+                                    <li><a href="#" class="d-flex justify-content-between align-items-center"><span>அறிவிப்பு</span><span class="badge bg-primary rounded-pill">—</span></a></li>
+                                    <li><a href="#" class="d-flex justify-content-between align-items-center"><span>வளர்ச்சி</span><span class="badge bg-success rounded-pill">—</span></a></li>
+                                    <li><a href="#" class="d-flex justify-content-between align-items-center"><span>நிகழ்வு</span><span class="badge bg-warning rounded-pill">—</span></a></li>
+                                    <li><a href="#" class="d-flex justify-content-between align-items-center"><span>நலன்புரி</span><span class="badge bg-info rounded-pill">—</span></a></li>
+                                    <li><a href="#" class="d-flex justify-content-between align-items-center"><span>பண்பாடு</span><span class="badge bg-danger rounded-pill">—</span></a></li>
                                 </ul>
                             </div>
                         </div>
-                        
-                        <!-- Archive -->
-                        <div class="card mb-4" data-aos="fade-left" data-aos-delay="000">
+
+                        <!-- Recent Updates: real month grouping populated by renderArchiveSidebar() in js/news.js (replaces the old hardcoded fake counts) -->
+                        <div class="card news-sidebar-card mb-4" data-aos="fade-left" data-aos-delay="250">
                             <div class="card-header">
-                                <h5 class="mb-0"><i class="fas fa-archive me-2"></i>காப்பகம்</h5>
+                                <h5 class="mb-0"><i class="fas fa-archive me-2"></i>சமீபத்திய புதுப்பிப்புகள்</h5>
                             </div>
                             <div class="card-body">
-                                <ul class="list-unstyled mb-0">
-                                    <li><a href="#">ஜனவரி 2024 (15)</a></li>
-                                    <li><a href="#">டிசம்பர் 2023 (22)</a></li>
-                                    <li><a href="#">நவம்பர் 2023 (18)</a></li>
-                                    <li><a href="#">அக்டோபர் 2023 (14)</a></li>
+                                <ul class="list-unstyled mb-0 news-archive-list" id="news-archive-list">
+                                    <li><span>ஏற்றப்படுகிறது...</span></li>
                                 </ul>
                             </div>
                         </div>
-                        
+
                         <!-- Subscribe -->
-                        <div class="card" data-aos="fade-left" data-aos-delay="400">
+                        <div class="card news-sidebar-card news-subscribe-card" data-aos="fade-left" data-aos-delay="300">
                             <div class="card-header">
-                                <h5 class="mb-0"><i class="fas fa-envelope me-2"></i>செய்தி சந்தா</span></h5>
+                                <h5 class="mb-0"><i class="fas fa-envelope me-2"></i>செய்தி சந்தா</h5>
                             </div>
                             <div class="card-body">
                                 <p class="small">சமீபத்திய செய்திகளை உங்கள் மின்னஞ்சலில் பெறவும்.</p>
                                 <div class="input-group mb-2">
-                                    <input type="email" class="form-control" placeholder="உங்கள் மின்னஞ்சல்">
+                                    <input type="email" class="form-control" placeholder="உங்கள் மின்னஞ்சல்" aria-label="மின்னஞ்சல்">
                                     <button class="btn btn-primary" type="button">சந்தா</button>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </aside>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- NEW: Read More modal - populated by openNewsModal() in js/news.js -->
+    <!-- Read More modal - populated by openNewsModal() in js/news.js -->
     <div class="modal fade" id="newsModal" tabindex="-1" aria-labelledby="newsModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
+            <div class="modal-content news-modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="newsModalLabel">செய்தி விவரம்</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="closeNewsModal()"></button>
@@ -233,24 +235,18 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Footer Component -->
     <div id="footer-placeholder"></div>
-    
+
     <!-- Scripts -->
+      <script src="https://unpkg.com/pocketbase@0.21.5/dist/pocketbase.umd.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="assets/js/components-loader.js"></script>
     <script src="assets/js/main.js"></script>
-    <!-- NEW: PocketBase connection + news page logic -->
+    <!-- PocketBase connection + news page logic -->
     <script src="js/pocketbase.js"></script>
     <script src="js/news.js"></script>
-    
-    <!-- MODIFIED: the .category-filter / .recent-news-item styles that used to
-         live in an inline <style> block here have been moved into news.css.
-         The category-filter click handler that used to live in an inline
-         <script> block here has been moved into js/news.js (filterNews()),
-         since it now needs to operate on PocketBase-loaded cards instead
-         of the old hardcoded ones. -->
 </body>
 </html>

@@ -315,6 +315,25 @@ a:hover {
    Navigation Styles
    ============================================================ */
 .navbar {
+    /* Positioned ancestor for the dropdown menus below (also relied on
+       by .mega-menu's position:static so the mega menu spans the full
+       navbar width instead of just the width of its <li>). */
+    position: relative;
+    /* backdrop-filter forces this element to establish its own stacking
+       context (per spec, same as transform/filter/opacity<1) even
+       though z-index is otherwise "auto" here. An "auto" stacking
+       context is ranked as if z-index:0 among its siblings, so any
+       later sibling/section with an explicit positive z-index (e.g.
+       .quick-links at 10, a page's sticky filter bar, etc.) paints its
+       ENTIRE subtree above this navbar's ENTIRE subtree -- including
+       the dropdown menus inside it -- no matter how high THEIR z-index
+       is set, because that z-index only competes within this already
+       out-ranked context. .navbar.sticky sets z-index:1030 below, but
+       that class is only added by main.js after scrollY > 100, so at
+       the top of the page (the common case: open a dropdown right
+       after landing) the navbar had no explicit rank at all. Setting it
+       here unconditionally is the actual fix for the clipping. */
+    z-index: 1030;
     background: var(--glass-bg);
     backdrop-filter: blur(10px);
     padding: var(--spacing-md) 0;
@@ -327,7 +346,7 @@ a:hover {
     top: 0;
     left: 0;
     right: 0;
-    z-index: 1000;
+    z-index: 1030;
     box-shadow: var(--shadow-lg);
 }
 
@@ -368,7 +387,38 @@ a:hover {
     box-shadow: none;
 }
 
-/* Mega Menu */
+/* ============================================================
+   Shared dropdown behaviour (mega menu + services menu)
+
+   Both toggles below carry data-bs-display="static" (see
+   navigation.html). Without it, Bootstrap's Dropdown always attaches
+   Popper to the menu and writes its own inline position/transform
+   styles on show -- those fight the CSS here and were the source of
+   flicker, menus drifting to the wrong spot after scroll/resize, and
+   menus rendering outside the viewport. With Popper disabled, this
+   stylesheet is the single source of truth for placement and this
+   .dropdown class (present on both <li>s) is the shared hook.
+   ============================================================ */
+.navbar-nav .dropdown-menu {
+    z-index: 1031; /* above .navbar.sticky (1030) and any page content */
+}
+
+.navbar-nav .dropdown-toggle::after {
+    transition: transform var(--transition-fast);
+}
+
+.navbar-nav .dropdown-toggle.show::after {
+    transform: rotate(180deg);
+}
+
+/* ============================================================
+   Mega Menu (வளர்ச்சி திட்டங்கள்) - premium enterprise/government
+   portal panel. Solid opaque white (so the hero image never shows
+   through), centered at a fixed 850-1000px width under the navbar
+   on desktop, full-width vertical accordion on mobile. Reuses the
+   site's existing color/spacing/shadow tokens throughout so it
+   stays visually consistent with the rest of the navigation.
+   ============================================================ */
 .mega-menu {
     position: static;
 }
@@ -376,36 +426,250 @@ a:hover {
 .mega-menu .dropdown-menu {
     width: 100%;
     border: none;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-xl);
-    padding: var(--spacing-xl);
-    background: var(--glass-bg);
+    border-radius: var(--radius-lg); /* 16px */
+    /* Two-layer "soft" shadow (wide ambient + tighter contact) reads
+       as more premium than the single hard shadow used elsewhere. */
+    box-shadow: 0 24px 60px rgba(10, 25, 41, 0.16), 0 6px 18px rgba(10, 25, 41, 0.08);
+    padding: var(--spacing-xl); /* 32px */
+    background: var(--white); /* fully opaque -- no glass/transparency */
 }
 
 .mega-menu .dropdown-menu .mega-menu-content {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--spacing-xl);
+    
+}
+
+.mega-menu .dropdown-menu .mega-menu-content > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem; /* equal rhythm between items, independent of hover padding */
 }
 
 .mega-menu .dropdown-menu h6 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    position: relative;
     color: var(--primary-color);
     font-weight: 700;
+    font-size: var(--font-base);
+    letter-spacing: 0.2px;
+    line-height: 1.3;
     margin-bottom: var(--spacing-md);
     padding-bottom: var(--spacing-sm);
-    border-bottom: 2px solid var(--primary-color);
+    border-bottom: 2px solid var(--light-gray);
+}
+
+.mega-menu .dropdown-menu h6 i {
+    font-size: 0.95em;
+    color: var(--primary-color);
+    flex-shrink: 0;
+}
+
+/* Short primary-color accent layered over the neutral divider, so
+   each heading reads as "underlined in brand color" without a full
+   heavy red rule spanning the whole column width. */
+.mega-menu .dropdown-menu h6::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 32px;
+    height: 2px;
+    background: var(--primary-color);
 }
 
 .mega-menu .dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
     color: var(--text-primary);
-    padding: var(--spacing-xs) 0;
-    display: block;
+    padding: 0.6rem var(--spacing-sm);
+    margin: 0 calc(-1 * var(--spacing-sm));
+    border-radius: var(--radius-sm);
+    line-height: 1.4;
+    transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.mega-menu .dropdown-menu a i {
+    width: 1.1em;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 0.9em;
+    color: var(--primary-color);
+}
+
+.mega-menu .dropdown-menu a:hover,
+.mega-menu .dropdown-menu a:focus-visible {
+    color: var(--primary-color);
+    background: rgba(164, 0, 29, 0.06);
+    transform: translateX(4px);
+}
+
+.mega-menu .dropdown-menu a:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.mega-menu .dropdown-toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+   Services Dropdown (சேவைகள்) - hover to open on desktop,
+   click to expand on mobile. Reuses the same navbar design
+   tokens (colors, radius, shadows, transitions) as the rest
+   of the navigation.
+   ============================================================ */
+.services-dropdown .dropdown-menu {
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    padding: var(--spacing-sm) 0;
+    min-width: 300px;
+    margin-top: var(--spacing-xs);
+}
+
+.services-dropdown .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    color: var(--text-primary);
+    font-weight: 500;
+    background: transparent;
     transition: all var(--transition-fast);
 }
 
-.mega-menu .dropdown-menu a:hover {
+.services-dropdown .dropdown-item:hover,
+.services-dropdown .dropdown-item:focus-visible {
     color: var(--primary-color);
-    padding-left: var(--spacing-sm);
+    background: rgba(164, 0, 29, 0.1);
+    padding-left: calc(var(--spacing-lg) + var(--spacing-xs));
+}
+
+.services-dropdown .dropdown-item .service-emoji {
+    font-size: 1.05rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+/* Desktop (matches the navbar-expand-xl breakpoint): open on hover
+   with the same fade + slide feel used elsewhere on the site. */
+@media (min-width: 1200px) {
+    .mega-menu,
+    .services-dropdown {
+        position: relative;
+    }
+
+    /* display:block at rest (instead of Bootstrap's display:none) so
+       opacity/transform can transition; visibility keeps it out of the
+       tab order and un-clickable until opened. */
+    .navbar-nav .dropdown .dropdown-menu {
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+        pointer-events: none;
+    }
+
+    .services-dropdown .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        /* Guards against the menu running off the bottom of very short
+           viewports since it's no longer Popper-managed. */
+        max-height: calc(100vh - 100%);
+        overflow-y: auto;
+    }
+
+    /* Auto-reposition near the right edge of the viewport. Toggled by
+       main.js (initNavDropdowns) using the menu's real bounding rect,
+       since Popper's auto-flip/shift is intentionally disabled. */
+    .services-dropdown .dropdown-menu.dropdown-menu-edge {
+        left: auto;
+        right: 0;
+    }
+
+    /* Mega menu: fixed-width panel centered under the full-bleed navbar.
+       left:0/right:0 + a capped width + auto margins centers the box
+       WITHOUT touching `transform` -- the shared show/hide rule above
+       already animates `transform: translateY(...)` on this element,
+       and a second rule setting `transform: translateX(-50%)` here
+       would simply overwrite that (transform is not additive across
+       rules), breaking the open/close slide. The `calc(100vw - 2rem)`
+       cap is the "automatically stay inside viewport" guard for very
+       narrow/zoomed desktop widths right at the 1200px breakpoint. */
+    .mega-menu .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: min(1000px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+        margin: var(--spacing-sm) auto 0;
+    }
+
+    .navbar-nav .dropdown:hover .dropdown-menu,
+    .navbar-nav .dropdown .dropdown-menu.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+}
+
+/* Mobile / tablet: collapsed navbar, accordion-style click-to-expand.
+   max-height + overflow:hidden (with Bootstrap's global box-sizing:
+   border-box) gives a smooth slide instead of Bootstrap's abrupt
+   display:none/block, and keeps both dropdowns' existing look --
+   the mega menu's solid panel, the services list's flat plain list. */
+@media (max-width: 1199.98px) {
+    .navbar-nav .dropdown .dropdown-menu {
+        display: block;
+        overflow: hidden;
+        max-height: 0;
+        opacity: 0;
+        transition: max-height var(--transition-normal), opacity var(--transition-fast);
+    }
+
+    .navbar-nav .dropdown .dropdown-menu.show {
+        max-height: 1200px;
+        opacity: 1;
+    }
+
+    .services-dropdown .dropdown-menu {
+        background: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+        padding-left: var(--spacing-md);
+    }
+
+    /* Mega menu: flatten into a clean full-width vertical accordion --
+       one column, no floating shadow (it should read as part of the
+       collapsed nav panel, not a floating card), larger touch targets. */
+    .mega-menu .dropdown-menu {
+        box-shadow: none;
+        border-radius: var(--radius-md);
+        padding: var(--spacing-md);
+    }
+
+    .mega-menu .dropdown-menu .mega-menu-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    .mega-menu .dropdown-menu a {
+        padding: 0.85rem var(--spacing-sm);
+        margin: 0;
+    }
 }
 
 /* ============================================================
@@ -1531,4 +1795,469 @@ a:hover {
         opacity: 1;
         transform: scale(1);
     }
+}
+
+
+#notificationDropdown{
+    position:fixed;
+    top:130px;
+    right:20px;
+    width:380px;
+    max-height:520px;
+    overflow:hidden;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(20px);
+    border-radius:18px;
+    box-shadow:0 20px 60px rgba(0,0,0,.18);
+    border:1px solid rgba(255,255,255,.3);
+    display:none;
+    z-index:99999;
+}
+
+#notificationDropdown.show{
+    display:block;
+    animation:dropdown .25s ease;
+}
+
+@keyframes dropdown{
+
+    from{
+        opacity:0;
+        transform:translateY(-10px) scale(.96);
+    }
+
+    to{
+        opacity:1;
+        transform:none;
+    }
+
+}
+
+.notification-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:16px 18px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+#notificationList{
+
+    max-height:420px;
+    overflow:auto;
+
+}
+
+.notification-item{
+
+    display:flex;
+    gap:14px;
+
+    padding:16px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.notification-item:hover{
+
+    background:#f7f8fb;
+
+}
+
+.notification-icon{
+
+    width:46px;
+    height:46px;
+
+    border-radius:50%;
+
+    background:#A4001D;
+
+    color:#fff;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    flex-shrink:0;
+
+}
+
+.notification-title{
+
+    font-weight:700;
+    margin-bottom:4px;
+
+}
+
+.notification-message{
+
+    color:#666;
+
+}
+
+.notification-time{
+
+    font-size:12px;
+    color:#999;
+    margin-top:6px;
+
+}
+
+
+.tvk-notif-panel{
+
+    position:fixed;
+
+    width:390px;
+
+    max-height:520px;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,.25);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.18);
+
+}
+
+.tvk-panel-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:16px 20px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #A4001D,
+        #C5163A
+    );
+
+    color:#fff;
+
+}
+
+.tvk-header-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+.tvk-header-icon{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.18);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.tvk-header-title{
+
+    font-size:17px;
+
+    font-weight:700;
+
+}
+
+.tvk-header-subtitle{
+
+    opacity:.75;
+
+}
+
+.tvk-header-actions button{
+
+    width:34px;
+
+    height:34px;
+
+    border:none;
+
+    border-radius:50%;
+
+    color:#fff;
+
+    background:rgba(255,255,255,.15);
+
+    margin-left:8px;
+
+}
+
+.tvk-notif-item{
+
+    display:flex;
+
+    gap:15px;
+
+    padding:16px;
+
+    transition:.25s;
+
+    cursor:pointer;
+
+}
+
+.tvk-notif-item:hover{
+
+    background:#f5f7fb;
+
+}
+
+.tvk-notif-icon{
+
+    width:46px;
+
+    height:46px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:var(--tvk-icon-color);
+
+    color:#fff;
+
+    flex-shrink:0;
+
+}
+
+.tvk-notif-item-title{
+
+    font-weight:700;
+
+    margin-bottom:4px;
+
+}
+
+.tvk-notif-item-message{
+
+    color:#666;
+
+    line-height:1.4;
+
+}
+
+.tvk-notif-footer{
+
+    margin-top:8px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.tvk-dot{
+
+    width:9px;
+
+    height:9px;
+
+    border-radius:50%;
+
+    background:#ff3b30;
+
+}
+
+.notif-bell-btn{
+    position:relative;
+    width:48px;
+    height:48px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:linear-gradient(145deg,#ffffff,#f2f4f8);
+    color:#A4001D;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.12),
+        inset 0 1px 1px rgba(255,255,255,.9);
+
+    transition:.35s cubic-bezier(.25,.8,.25,1);
+
+    overflow:hidden;
+}
+
+.notif-bell-btn::before{
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        rgba(164,0,29,.18),
+        rgba(245,179,1,.15)
+    );
+
+    opacity:0;
+
+    transition:.35s;
+}
+
+.notif-bell-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 18px 35px rgba(164,0,29,.22);
+
+}
+
+.notif-bell-btn:hover::before{
+
+    opacity:1;
+
+}
+
+.notif-bell-btn i{
+
+    position:relative;
+
+    z-index:2;
+
+    font-size:20px;
+
+    transition:.35s;
+
+}
+
+.notif-bell-btn:hover i{
+
+    color:#A4001D;
+
+    animation:ring .7s;
+
+}
+
+@keyframes ring{
+
+    0%,100%{
+        transform:rotate(0deg);
+    }
+
+    15%{
+        transform:rotate(20deg);
+    }
+
+    30%{
+        transform:rotate(-18deg);
+    }
+
+    45%{
+        transform:rotate(14deg);
+    }
+
+    60%{
+        transform:rotate(-10deg);
+    }
+
+    75%{
+        transform:rotate(6deg);
+    }
+
+}
+
+.tvk-notif-badge{
+
+    position:absolute;
+
+    top:-4px;
+
+    right:-2px;
+
+    min-width:22px;
+    height:22px;
+
+    padding:0 6px;
+
+    border-radius:50px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:linear-gradient(
+        135deg,
+        #ff4d4f,
+        #ff7875
+    );
+
+    color:#fff;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    border:2px solid #fff;
+
+    box-shadow:0 6px 18px rgba(255,77,79,.35);
+
+    animation:pulse 2s infinite;
+
+    z-index:10;
+
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.15);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
 }

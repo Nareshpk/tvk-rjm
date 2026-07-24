@@ -37,54 +37,162 @@ document.addEventListener('components:loaded', () => {
     setFooterYear();
     initNavbarScrollShadow();
     initMobileCollapseAutoClose();
+    initNavDropdowns();
 });
 
 /** Highlights the nav link / bottom-bar icon matching the current page. */
 function markActiveNavLinks() {
-  const currentPage = getCurrentPageName();
-  document.querySelectorAll('[data-page]').forEach((link) => {
-    if (link.getAttribute('data-page') === currentPage) {
-      link.classList.add('active');
-      link.setAttribute('aria-current', 'page');
-    }
-  });
+    const currentPage = getCurrentPageName();
+    document.querySelectorAll('[data-page]').forEach((link) => {
+        if (link.getAttribute('data-page') === currentPage) {
+            link.classList.add('active');
+            link.setAttribute('aria-current', 'page');
+        }
+    });
 }
 
 function getCurrentPageName() {
-  const file = window.location.pathname.split('/').pop() || 'index.html';
-  return file.replace('.html', '') || 'index';
+    const file = window.location.pathname.split('/').pop() || 'index.html';
+    return file.replace('.html', '') || 'index';
 }
 
 function setFooterYear() {
-  const yearEl = document.querySelector('[data-current-year]');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+    const yearEl = document.querySelector('[data-current-year]');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 }
 
 /** Adds a stronger shadow to the navbar once the page has scrolled a bit. */
 function initNavbarScrollShadow() {
-  const navbar = document.getElementById('mainNavbar');
-  if (!navbar) return;
+    const navbar = document.getElementById('mainNavbar');
+    if (!navbar) return;
 
-  const toggleShadow = () => {
-    navbar.classList.toggle('is-scrolled', window.scrollY > 12);
-  };
+    const toggleShadow = () => {
+        navbar.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
 
-  toggleShadow();
-  window.addEventListener('scroll', toggleShadow, { passive: true });
+    toggleShadow();
+    window.addEventListener('scroll', toggleShadow, { passive: true });
 }
 
-/** Collapses the mobile navbar menu automatically after a link is tapped. */
+/** Collapses the mobile navbar menu automatically after a link is tapped.
+ *  Dropdown toggles (also `.nav-link`) are excluded -- otherwise tapping
+ *  "வளர்ச்சி திட்டங்கள்" / "சேவைகள்" on mobile collapsed the whole navbar
+ *  the instant Bootstrap started opening the dropdown, so the dropdown
+ *  never appeared to open at all. */
 function initMobileCollapseAutoClose() {
-  const collapseEl = document.getElementById('navbarMain');
-  if (!collapseEl || typeof bootstrap === 'undefined') return;
+    const collapseEl = document.getElementById('navbarMain');
+    if (!collapseEl || typeof bootstrap === 'undefined') return;
 
-  const bsCollapse = bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false });
+    const bsCollapse = bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false });
 
-  collapseEl.querySelectorAll('a.nav-link, a.btn').forEach((link) => {
-    link.addEventListener('click', () => {
-      if (collapseEl.classList.contains('show')) bsCollapse.hide();
+    collapseEl.querySelectorAll('a.nav-link:not(.dropdown-toggle), a.btn').forEach((link) => {
+        link.addEventListener('click', () => {
+            if (collapseEl.classList.contains('show')) bsCollapse.hide();
+        });
     });
-  });
+}
+
+/** Mega menu + services (சேவைகள்) dropdowns: CSS handles hover-open on
+ *  desktop and Bootstrap's data-bs-toggle handles click/tap accordion on
+ *  mobile (data-bs-display="static" keeps Popper from fighting that CSS).
+ *  This wires up the behaviour CSS alone can't: only one open at a time,
+ *  syncing Bootstrap's state when the mouse leaves a hover-opened menu,
+ *  closing them when the mobile hamburger menu itself closes, and
+ *  auto-repositioning the services menu away from the right edge of the
+ *  viewport (the mega menu is intentionally full-width, so it never
+ *  needs this). */
+function initNavDropdowns() {
+    if (typeof bootstrap === 'undefined') return;
+
+    const toggles = Array.from(document.querySelectorAll('#mainNavbar .dropdown-toggle'));
+    if (!toggles.length) return;
+
+    const DESKTOP_MIN_WIDTH = 1200; // matches navbar-expand-xl breakpoint
+    const isDesktop = () => window.innerWidth >= DESKTOP_MIN_WIDTH;
+    const servicesMenu = document.querySelector('.services-dropdown .dropdown-menu');
+
+    const hideAll = (except) => {
+        toggles.forEach((toggleEl) => {
+            if (toggleEl === except) return;
+            const instance = bootstrap.Dropdown.getInstance(toggleEl);
+            if (instance) instance.hide();
+        });
+    };
+
+    const repositionServicesMenu = () => {
+        if (!servicesMenu) return;
+        servicesMenu.classList.remove('dropdown-menu-edge');
+        if (!isDesktop()) return;
+        const rect = servicesMenu.getBoundingClientRect();
+        if (rect.right > window.innerWidth) {
+            servicesMenu.classList.add('dropdown-menu-edge');
+        }
+    };
+
+    toggles.forEach((toggleEl) => {
+        const dropdown = toggleEl.closest('.dropdown');
+        if (!dropdown) return;
+
+        let hideTimer;
+
+        dropdown.addEventListener('mouseenter', () => {
+            if (!isDesktop()) return;
+
+            clearTimeout(hideTimer);
+
+            hideAll(toggleEl);
+
+            // let instance = bootstrap.Dropdown.getInstance(toggleEl);
+            // if (!instance) {
+            //     instance = new bootstrap.Dropdown(toggleEl);
+            // }
+
+            // instance.show();
+
+            if (dropdown.classList.contains('services-dropdown')) {
+                repositionServicesMenu();
+            }
+        });
+
+        dropdown.addEventListener('mouseleave', () => {
+            if (!isDesktop()) return;
+
+            clearTimeout(hideTimer);
+
+            hideTimer = setTimeout(() => {
+                const instance = bootstrap.Dropdown.getInstance(toggleEl);
+                if (instance) {
+                    instance.hide();
+                }
+            }, 200); // Delay before closing
+        });
+
+        toggleEl.addEventListener('show.bs.dropdown', () => {
+            hideAll(toggleEl);
+        });
+
+        if (dropdown.classList.contains('services-dropdown')) {
+            toggleEl.addEventListener('shown.bs.dropdown', repositionServicesMenu);
+        }
+    });
+
+    const collapseEl = document.getElementById('navbarMain');
+    if (collapseEl) {
+        collapseEl.addEventListener('hide.bs.collapse', () => hideAll());
+    }
+
+    // Force-close both dropdowns whenever the viewport crosses the desktop
+    // breakpoint so a mobile accordion state can't get stranded mid-way
+    // into the desktop hover layout (or vice versa) after a resize/rotate.
+    let wasDesktop = isDesktop();
+    window.addEventListener('resize', () => {
+        const nowDesktop = isDesktop();
+        if (nowDesktop !== wasDesktop) {
+            hideAll();
+            wasDesktop = nowDesktop;
+        }
+        repositionServicesMenu();
+    });
 }
 
 /* ============================================================
@@ -151,7 +259,7 @@ function initCounterAnimation() {
         // Check if element is already visible
         const rect = counter.getBoundingClientRect();
         const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
-        
+
         if (isVisible) {
             // Start animation immediately if already visible
             setTimeout(() => animateCounter(counter), 100);
@@ -180,7 +288,7 @@ function initAOS() {
 }
 
 // Re-initialize AOS for dynamic content
-window.refreshAOS = function() {
+window.refreshAOS = function () {
     if (typeof AOS !== 'undefined') {
         AOS.refresh();
     }
@@ -192,21 +300,21 @@ window.refreshAOS = function() {
 function initThemeToggle() {
     const themeToggle = document.querySelector('.theme-toggle');
     const html = document.documentElement;
-    
+
     // Check for saved theme preference
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme) {
         html.setAttribute('data-theme', savedTheme);
     }
-    
+
     if (themeToggle) {
         themeToggle.addEventListener('click', () => {
             const currentTheme = html.getAttribute('data-theme');
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
+
             html.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
-            
+
             // Update icon
             const icon = themeToggle.querySelector('i');
             if (icon) {
@@ -221,21 +329,21 @@ function initThemeToggle() {
    ============================================================ */
 function initLanguageSwitch() {
     const langSwitch = document.querySelector('.language-switch');
-    
+
     if (langSwitch) {
         langSwitch.addEventListener('click', () => {
             const body = document.body;
             const currentLang = body.getAttribute('tamil');
             const newLang = currentLang === 'true' ? 'false' : 'true';
-            
+
             body.setAttribute('tamil', newLang);
             localStorage.setItem('language', newLang === 'true' ? 'tamil' : 'english');
-            
+
             // Update button text
             langSwitch.textContent = newLang === 'true' ? 'ஆங்கிலம்' : 'தமிழ்';
         });
     }
-    
+
     // Load saved language preference
     const savedLang = localStorage.getItem('language');
     if (savedLang === 'tamil') {
@@ -249,7 +357,7 @@ function initLanguageSwitch() {
    ============================================================ */
 function initBackToTop() {
     const backToTop = document.querySelector('.back-to-top');
-    
+
     if (backToTop) {
         window.addEventListener('scroll', () => {
             if (window.scrollY > 300) {
@@ -258,7 +366,7 @@ function initBackToTop() {
                 backToTop.classList.remove('show');
             }
         });
-        
+
         backToTop.addEventListener('click', () => {
             window.scrollTo({
                 top: 0,
@@ -273,7 +381,7 @@ function initBackToTop() {
    ============================================================ */
 function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
+        anchor.addEventListener('click', function (e) {
             const href = this.getAttribute('href');
             if (href !== '#' && href.startsWith('#')) {
                 e.preventDefault();
@@ -295,7 +403,7 @@ function initSmoothScroll() {
 function initGalleryFilter() {
     const filterBtns = document.querySelectorAll('.gallery-filter button');
     const galleryItems = document.querySelectorAll('.gallery-item');
-    
+
     if (filterBtns.length > 0 && galleryItems.length > 0) {
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
@@ -303,9 +411,9 @@ function initGalleryFilter() {
                 filterBtns.forEach(b => b.classList.remove('active'));
                 // Add active class to clicked button
                 btn.classList.add('active');
-                
+
                 const filter = btn.getAttribute('data-filter');
-                
+
                 galleryItems.forEach(item => {
                     if (filter === 'all' || item.getAttribute('data-category') === filter) {
                         item.style.display = 'block';
@@ -332,15 +440,15 @@ function initGalleryFilter() {
 function initProjectFilter() {
     const filterBtns = document.querySelectorAll('.project-filter button');
     const projectCards = document.querySelectorAll('.project-card');
-    
+
     if (filterBtns.length > 0 && projectCards.length > 0) {
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                
+
                 const filter = btn.getAttribute('data-filter');
-                
+
                 projectCards.forEach(card => {
                     if (filter === 'all' || card.getAttribute('data-category') === filter) {
                         card.style.display = 'block';
@@ -358,26 +466,26 @@ function initProjectFilter() {
    ============================================================ */
 function initFormValidation() {
     const forms = document.querySelectorAll('form[data-validate]');
-    
+
     forms.forEach(form => {
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            
+
             let isValid = true;
             const requiredFields = form.querySelectorAll('[required]');
-            
+
             requiredFields.forEach(field => {
                 if (!field.value.trim()) {
                     isValid = false;
                     field.classList.add('is-invalid');
-                    
+
                     // Remove error on input
                     field.addEventListener('input', () => {
                         field.classList.remove('is-invalid');
                     });
                 }
             });
-            
+
             // Email validation
             const emailFields = form.querySelectorAll('input[type="email"]');
             emailFields.forEach(field => {
@@ -387,7 +495,7 @@ function initFormValidation() {
                     field.classList.add('is-invalid');
                 }
             });
-            
+
             // Phone validation
             const phoneFields = form.querySelectorAll('input[type="tel"]');
             phoneFields.forEach(field => {
@@ -397,7 +505,7 @@ function initFormValidation() {
                     field.classList.add('is-invalid');
                 }
             });
-            
+
             if (isValid) {
                 // Show success message
                 showNotification('success', 'Form submitted successfully!');
@@ -414,17 +522,17 @@ function initFormValidation() {
    ============================================================ */
 function initGrievanceTracking() {
     const trackingForm = document.querySelector('#grievance-tracking-form');
-    
+
     if (trackingForm) {
         trackingForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            
+
             const trackingNumber = document.querySelector('#tracking-number').value;
-            
+
             if (trackingNumber) {
                 // Simulate tracking
                 showNotification('info', 'Tracking your grievance...');
-                
+
                 setTimeout(() => {
                     // Show tracking result (in real app, this would be an API call)
                     const resultDiv = document.querySelector('#tracking-result');
@@ -450,13 +558,13 @@ function initGrievanceTracking() {
    ============================================================ */
 function initDateDisplay() {
     const dateElements = document.querySelectorAll('[data-current-date]');
-    
+
     dateElements.forEach(element => {
-        const options = { 
-            weekday: 'long', 
-            year: 'numeric', 
-            month: 'long', 
-            day: 'numeric' 
+        const options = {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
         };
         element.textContent = new Date().toLocaleDateString('ta-IN', options);
     });
@@ -467,7 +575,7 @@ function initDateDisplay() {
    ============================================================ */
 function initMobileBottomNav() {
     const navItems = document.querySelectorAll('.mobile-bottom-nav .nav-item');
-    
+
     navItems.forEach(item => {
         item.addEventListener('click', () => {
             navItems.forEach(nav => nav.classList.remove('active'));
@@ -485,7 +593,7 @@ function showNotification(type, message) {
     if (existingNotification) {
         existingNotification.remove();
     }
-    
+
     // Create notification element
     const notification = document.createElement('div');
     notification.className = `notification alert alert-${type} position-fixed`;
@@ -494,9 +602,9 @@ function showNotification(type, message) {
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         ${message}
     `;
-    
+
     document.body.appendChild(notification);
-    
+
     // Auto remove after 5 seconds
     setTimeout(() => {
         notification.style.animation = 'slideOutRight 0.3s ease';
@@ -551,7 +659,7 @@ function generateGrievanceNumber() {
    ============================================================ */
 function animateProgressBars() {
     const progressBars = document.querySelectorAll('.progress-bar');
-    
+
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -561,7 +669,7 @@ function animateProgressBars() {
             }
         });
     }, { threshold: 0.5 });
-    
+
     progressBars.forEach(bar => {
         const width = bar.style.width;
         bar.style.width = '0';
@@ -588,7 +696,7 @@ function initLazyLoading() {
                 }
             });
         });
-        
+
         document.querySelectorAll('img[data-src]').forEach(img => {
             imageObserver.observe(img);
         });
@@ -604,19 +712,19 @@ document.addEventListener('DOMContentLoaded', initLazyLoading);
 function initSearch() {
     const searchInput = document.querySelector('#search-input');
     const searchResults = document.querySelector('#search-results');
-    
+
     if (searchInput && searchResults) {
         let searchTimeout;
-        
+
         searchInput.addEventListener('input', (e) => {
             clearTimeout(searchTimeout);
             const query = e.target.value.trim();
-            
+
             if (query.length < 3) {
                 searchResults.style.display = 'none';
                 return;
             }
-            
+
             searchTimeout = setTimeout(() => {
                 // Perform search (in real app, this would be an API call)
                 performSearch(query);
@@ -634,11 +742,11 @@ function performSearch(query) {
         { title: 'நிகழ்வுகள்', url: 'events.html' },
         { title: 'தொண்டர் பதிவு', url: 'volunteers.html' }
     ];
-    
-    const filteredResults = results.filter(item => 
+
+    const filteredResults = results.filter(item =>
         item.title.toLowerCase().includes(query.toLowerCase())
     );
-    
+
     const searchResults = document.querySelector('#search-results');
     if (searchResults) {
         if (filteredResults.length > 0) {

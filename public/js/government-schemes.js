@@ -160,3 +160,13 @@ const GovernmentSchemesAPI = {
 
 // Make available globally
 window.GovernmentSchemesAPI = GovernmentSchemesAPI;
+
+// Convenience wrapper matching the site's load*() naming convention
+// (loadNews/loadProjects/loadGallery), used by the realtime notification
+// system to refresh this collection after a create/update/delete event.
+// No-op if the current page has no matching container.
+window.loadGovernmentSchemes = function (containerId = 'government-schemes-container') {
+    if (document.getElementById(containerId)) {
+        GovernmentSchemesAPI.loadAndRender(containerId);
+    }
+};
