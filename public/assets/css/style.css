@@ -593,6 +593,18 @@ a:hover {
     /* Auto-reposition near the right edge of the viewport. Toggled by
        main.js (initNavDropdowns) using the menu's real bounding rect,
        since Popper's auto-flip/shift is intentionally disabled. */
+
+       /* Remove border/background from dropdown toggle */
+.navbar-nav .dropdown-toggle,
+.navbar-nav .dropdown-toggle:hover,
+.navbar-nav .dropdown-toggle:focus,
+.navbar-nav .dropdown-toggle.show,
+.navbar-nav .dropdown-toggle:active {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
     .services-dropdown .dropdown-menu.dropdown-menu-edge {
         left: auto;
         right: 0;

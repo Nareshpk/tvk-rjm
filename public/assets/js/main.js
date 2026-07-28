@@ -142,12 +142,12 @@ function initNavDropdowns() {
 
             hideAll(toggleEl);
 
-            // let instance = bootstrap.Dropdown.getInstance(toggleEl);
-            // if (!instance) {
-            //     instance = new bootstrap.Dropdown(toggleEl);
-            // }
+            let instance = bootstrap.Dropdown.getInstance(toggleEl);
+            if (!instance) {
+                instance = new bootstrap.Dropdown(toggleEl);
+            }
 
-            // instance.show();
+            instance.show();
 
             if (dropdown.classList.contains('services-dropdown')) {
                 repositionServicesMenu();

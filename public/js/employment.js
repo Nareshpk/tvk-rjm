@@ -11,7 +11,7 @@
    ward, remarks
 ====================================================== */
 
-const EMP_COLLECTION = 'employment_registrations';
+const EMP_COLLECTION = 'employment_registration';
 
 /* ------------------------------------------------------
    Toast Notifications
@@ -139,6 +139,8 @@ function empCollectFormValues() {
         skills: document.getElementById('empSkills').value.trim(),
         expected_job: document.getElementById('empExpectedJob').value.trim(),
         expected_salary: document.getElementById('empExpectedSalary').value.trim(),
+        expected_current_job: document.getElementById('empCurrentJob').value.trim(),
+        expected_current_salary: document.getElementById('empCurrentSalary').value.trim(),
         phone: document.getElementById('empPhone').value.trim(),
         village: document.getElementById('empVillage').value.trim(),
         ward: document.getElementById('empWard').value,
@@ -287,7 +289,7 @@ async function empLoadRecords() {
     }
 
     try {
-        const result = await PocketBase.list(EMP_COLLECTION, { sort: '-created', perPage: 50 });
+        const result = await PocketBase.list(EMP_COLLECTION, { perPage: 50 });
         empRecordsCache = (result && result.items) ? result.items : [];
         empRenderRecords(empRecordsCache);
     } catch (error) {
@@ -316,6 +318,8 @@ function empEditRecord(id) {
     document.getElementById('empEducation').value = record.education || '';
     document.getElementById('empExperience').value = record.experience || '';
     document.getElementById('empSkills').value = record.skills || '';
+    document.getElementById('empCurrentJob').value = record.expected_current_job || '';
+    document.getElementById('empCurrentSalary').value = record.expected_current_salary || '';
     document.getElementById('empExpectedJob').value = record.expected_job || '';
     document.getElementById('empExpectedSalary').value = record.expected_salary || '';
     document.getElementById('empPhone').value = record.phone || '';
